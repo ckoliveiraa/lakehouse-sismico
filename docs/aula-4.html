@@ -483,16 +483,17 @@ pre .hl{background:rgba(224,168,0,.16);border-radius:3px}
   <nav>
     <ol>
       <li><a href="#onde"><span class="n">00</span>Onde paramos</a></li>
-      <li><a href="#git"><span class="n">01</span>O projeto no git</a></li>
+      <li><a href="#desafio3"><span class="n">01</span>Desafio 3 no 04_gold</a></li>
+      <li><a href="#pratica-desafio3"><span class="n">&middot;</span>Prática: Gold completa</a></li>
+      <li><a href="#git"><span class="n">02</span>O projeto no git</a></li>
       <li><a href="#pratica-git"><span class="n">&middot;</span>Prática: Git folder</a></li>
-      <li><a href="#desafio3"><span class="n">02</span>Desafio 3 no 04_gold</a></li>
-      <li><a href="#pratica-desafio3"><span class="n">&middot;</span>Prática: Gold completa e push</a></li>
       <li><a href="#job-ui"><span class="n">03</span>O Job pelo clique</a></li>
       <li><a href="#pratica-job-ui"><span class="n">&middot;</span>Prática: Job na UI</a></li>
       <li><a href="#pratica-codigo"><span class="n">&middot;</span>Prática: ver como código</a></li>
       <li><a href="#bundle"><span class="n">04</span>O mesmo Job em YAML</a></li>
       <li><a href="#pratica-bundle"><span class="n">&middot;</span>Prática: databricks.yml ao vivo</a></li>
       <li><a href="#pratica-deploy"><span class="n">&middot;</span>Prática: deploy e push</a></li>
+      <li><a href="#pratica-cli"><span class="n">&middot;</span>Prática: bundle pelo terminal</a></li>
       <li><a href="#parametros"><span class="n">05</span>Por que esses parâmetros</a></li>
       <li><a href="#pratica-parametros"><span class="n">&middot;</span>Prática: outros parâmetros</a></li>
       <li><a href="#depois"><span class="n">06</span>Até o projeto final</a></li>
@@ -513,7 +514,7 @@ pre .hl{background:rgba(224,168,0,.16);border-radius:3px}
 
   <p class="eyebrow">Trilha Engenheiro de Dados Pleno &middot; Aula 4 de 4 &middot; 02/12</p>
   <h1>O pipeline vira código: Gold completa, Job parametrizável e o projeto no git</h1>
-  <p class="lede">As três camadas existem, mas moram em notebooks soltos no workspace e num Job que ninguém escreveu. Hoje o projeto vai para o git, pela própria interface do Databricks, e a correção do desafio 3 já entra como o primeiro commit. Depois, o mesmo Job é montado duas vezes: uma clicando, outra num <code>databricks.yml</code> escrito ao vivo. A diferença entre os dois é o assunto da aula. No caminho, cada parâmetro da Bronze ganha o seu porquê.</p>
+  <p class="lede">As três camadas existem, mas moram em notebooks soltos no workspace e num Job que ninguém escreveu. Hoje a aula começa pela correção do desafio 3, que completa a Gold no <code>04_gold</code>, e o projeto inteiro vai para o git, pela própria interface do Databricks. Depois, o mesmo Job é montado duas vezes: uma clicando, outra num <code>databricks.yml</code> escrito ao vivo. A diferença entre os dois é o assunto da aula. No caminho, cada parâmetro da Bronze ganha o seu porquê.</p>
 
   <dl class="facts">
     <div class="fact"><dt>Git</dt><dd>Git folder &middot; repositório seu</dd></div>
@@ -547,13 +548,13 @@ pre .hl{background:rgba(224,168,0,.16);border-radius:3px}
     </div>
 
     <div class="clock">
-      <span class="c1" style="flex:1 1 19%">git folder 15min</span>
       <span class="c1" style="flex:1 1 19%;background:#5b4a8a">desafio 3 15min</span>
+      <span class="c1" style="flex:1 1 19%">git folder 15min</span>
       <span class="c2" style="flex:1 1 19%">Job na UI 15min</span>
       <span class="c2" style="flex:1 1 31%;background:#14573f">bundle ao vivo 25min</span>
       <span class="c3" style="flex:1 1 12%">params 10</span>
     </div>
-    <p class="small">A correção do desafio 3 acontece dentro do Git folder, para que ela mesma seja o primeiro commit da aula. Por isso o git vem antes. Deixe a sua entrega aberta numa aba.</p>
+    <p class="small">A correção do desafio 3 vem primeiro: com a Gold completa no <code>04_gold</code>, os três notebooks já entram prontos no primeiro commit. Deixe a sua entrega aberta numa aba.</p>
 
     <article class="step" data-id="a4s0" id="pre-requisitos">
       <div class="step-head">
@@ -574,88 +575,9 @@ ORDER BY fonte;</pre><button class="copy" type="button">copiar</button></div>
     </article>
   </section>
 
-  <section id="git">
-    <h2>01 &middot; Versionar</h2>
-    <p class="h2big">O projeto no git, pela interface do Databricks</p>
-    <p>Até aqui, cada notebook entrou no workspace por <b>Import</b>: uma cópia solta, sem histórico. Se você muda uma célula e quebra, não há "versão de ontem" para voltar. Se o colega quer o seu código, você manda o arquivo. O git resolve as duas coisas, e o Databricks tem um jeito de usá-lo sem sair do navegador: o <strong>Git folder</strong>.</p>
-
-    <div class="versus">
-      <div class="vs-card bad">
-        <p class="vs-h">Pasta comum do workspace</p>
-        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico<br>&nbsp;&nbsp;notebooks importados à mão</p>
-        <p>O que está ali é a única cópia. Mudou, perdeu o anterior. Ninguém sabe quem mudou o quê, nem quando.</p>
-      </div>
-      <div class="vs-card good">
-        <p class="vs-h">Git folder</p>
-        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico (git)<br>&nbsp;&nbsp;clone de um repositório no GitHub</p>
-        <p>Uma pasta do workspace ligada a um repositório. Você edita e roda os notebooks normalmente, e um botão mostra o que mudou, faz o commit e o push. O GitHub guarda cada versão.</p>
-      </div>
-    </div>
-
-    <p>O projeto vai para um <strong>repositório novo, seu</strong>, no seu GitHub. Ele nasce vazio. Os notebooks que você construiu nas aulas 2 e 3 entram nele hoje, como primeiro commit, e o resto da aula acrescenta o que falta: a Gold completa e o <code>databricks.yml</code>.</p>
-
-    <div class="note"><b>O Databricks precisa de uma credencial para escrever no seu GitHub.</b> Para o push, ele usa um token seu. O token mais seguro é o <i>fine-grained</i>, que só dá acesso ao repositório escolhido e só às permissões marcadas. Ele fica guardado nas configurações do workspace, e nunca aparece em notebook nem no repositório.</div>
-
-    <article class="step" data-id="a4g1" id="pratica-git">
-      <div class="step-head">
-        <span class="step-n">01</span>
-        <div><p class="step-title">Repositório novo, credencial, Git folder e o primeiro commit</p><p class="step-sub">Tudo pelo navegador: GitHub de um lado, Databricks do outro</p></div>
-      </div>
-      <div class="step-body">
-        <p class="cmdlabel">1 &middot; Criar o repositório, no GitHub</p>
-        <ol class="body">
-          <li>No canto de cima, <b>+</b> &rsaquo; <b>New repository</b>.</li>
-          <li><b>Repository name</b>: <code>lakehouse-sismico</code>. <b>Description</b>: <code>Pipeline medalhão de terremotos no Databricks</code>.</li>
-          <li><b>Public</b>. O projeto final é entregue neste repositório, e ele tem que ser público.</li>
-          <li>Ligue <b>Add a README file</b>. Um repositório sem nenhum commit não tem branch, e o Git folder precisa de um <code>main</code> para clonar.</li>
-          <li><b>Create repository</b>. O endereço é <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>.</li>
-        </ol>
-
-        <p class="cmdlabel">2 &middot; Token, no GitHub</p>
-        <ol class="body">
-          <li>Foto do perfil &rsaquo; <b>Settings</b> &rsaquo; <b>Developer settings</b> &rsaquo; <b>Personal access tokens</b> &rsaquo; <b>Fine-grained tokens</b> &rsaquo; <b>Generate new token</b>.</li>
-          <li>Nome <code>databricks-lakehouse</code>, validade até depois de 11/12.</li>
-          <li><b>Repository access</b>: <b>Only select repositories</b>, e escolha o <code>lakehouse-sismico</code>.</li>
-          <li><b>Permissions</b> &rsaquo; <b>Repository permissions</b> &rsaquo; <b>Contents</b>: <b>Read and write</b>. O resto fica como está.</li>
-          <li>Gere e copie o token. O GitHub só o mostra uma vez.</li>
-        </ol>
-
-        <p class="cmdlabel">3 &middot; Credencial, no Databricks</p>
-        <ol class="body">
-          <li>Foto do perfil, no canto de cima à direita &rsaquo; <b>Settings</b> &rsaquo; <b>Linked accounts</b>.</li>
-          <li>Em <b>Git integration</b>, adicione uma credencial: provedor <b>GitHub</b>, opção <b>Personal access token</b>, o seu usuário do GitHub e o token copiado.</li>
-        </ol>
-
-        <p class="cmdlabel">4 &middot; Git folder, no Databricks</p>
-        <ol class="body">
-          <li><b>Workspace</b> &rsaquo; a sua pasta de usuário &rsaquo; <b>Create</b> &rsaquo; <b>Git folder</b>.</li>
-          <li>URL: <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>. O provedor e o nome da pasta são preenchidos sozinhos.</li>
-          <li><b>Create Git folder</b>. Abra a pasta: só tem o <code>README.md</code>, como no GitHub.</li>
-        </ol>
-
-        <p class="cmdlabel">5 &middot; Trazer os notebooks para dentro</p>
-        <ol class="body">
-          <li>Dentro do Git folder, <b>Create</b> &rsaquo; <b>Folder</b>, nome <code>notebooks</code>.</li>
-          <li>Na pasta antiga, <code>lakehouse-sismico</code>, abra os três pontinhos (&#8942;) do <code>bronze_ingestao</code> &rsaquo; <b>Move</b>, e escolha <code>notebooks</code> dentro do Git folder. Repita com o <code>03_silver</code> e o <code>04_gold</code>.</li>
-          <li>O <code>05_gold_desafio</code> fica onde está: no passo 02, o SQL dele entra no <code>04_gold</code>.</li>
-        </ol>
-
-        <p class="cmdlabel">6 &middot; O primeiro commit</p>
-        <ol class="body">
-          <li>No topo do Git folder, clique no botão com o nome do branch, <code>main</code>. A janela do git abre e lista <b>três arquivos novos</b>, um por notebook.</li>
-          <li>Mensagem: <code>Notebooks da Bronze, da Silver e da Gold</code>. <b>Commit &amp; Push</b>.</li>
-        </ol>
-
-        <div class="verify"><p class="vh">Deu certo se</p><p>No GitHub, o repositório tem a pasta <code>notebooks</code> com os três arquivos, e o histórico tem dois commits: o do README e o seu. Anote a extensão dos arquivos, <code>.py</code> ou <code>.ipynb</code>: depende da configuração do workspace, e o <code>databricks.yml</code> vai precisar dela. No Databricks, o <code>04_gold</code> dentro do Git folder abre como notebook, e não como texto.</p></div>
-        <div class="note"><b>Por que o token só tem <i>Contents</i>?</b> É o mínimo para ler e escrever arquivos e commits. Um token com tudo marcado, se vazar, deixa apagar o repositório, mexer em configurações e ler os seus outros projetos. Permissão mínima é a mesma regra das <i>service principals</i>: cada credencial só pode o que precisa.</div>
-        <label class="mark"><input type="checkbox" id="chk-a4g1"> Marcar como feito</label>
-      </div>
-    </article>
-  </section>
-
   <section id="desafio3">
-    <h2>02 &middot; Correção do desafio 3</h2>
-    <p class="h2big">As três perguntas no mesmo notebook, e o primeiro commit</p>
+    <h2>01 &middot; Correção do desafio 3</h2>
+    <p class="h2big">As três perguntas no mesmo notebook</p>
     <p>O desafio pediu um notebook separado, o <code>05_gold_desafio</code>, para que cada um escrevesse o seu SQL do zero. Na correção, as duas tabelas entram no <code>04_gold</code>, ao lado da <code>terremotos_por_mes</code>: a Gold é uma camada e um passo do pipeline, e o Job vai ter <strong>uma</strong> task de Gold, que recria as três. Três notebooks de Gold seriam três tasks para manter em sincronia, e uma conferência que não consegue ver as três tabelas juntas.</p>
 
     <h3>Com que força: Gutenberg-Richter e o viés de detecção</h3>
@@ -678,12 +600,12 @@ ORDER BY fonte;</pre><button class="copy" type="button">copiar</button></div>
 
     <article class="step" data-id="a4g2" id="pratica-desafio3">
       <div class="step-head">
-        <span class="step-n">02</span>
-        <div><p class="step-title">O <code>04_gold</code> com as três Gold, e o primeiro push</p><p class="step-sub">Dentro do Git folder &middot; colar, rodar, conferir, commit</p></div>
+        <span class="step-n">01</span>
+        <div><p class="step-title">O <code>04_gold</code> com as três Gold</p><p class="step-sub">Na pasta <code>lakehouse-sismico</code> &middot; colar, rodar, conferir</p></div>
       </div>
       <div class="step-body">
         <ol class="body">
-          <li>Abra o <code>notebooks/04_gold</code> <b>do Git folder</b>.</li>
+          <li>Abra o <code>04_gold</code> na pasta <code>lakehouse-sismico</code> do workspace, onde ele está desde a aula 3.</li>
           <li>Depois da parte 2 (as fontes lado a lado), crie as partes 3 e 4 abaixo, cada uma numa célula <code>%sql</code>. Pode ser o seu SQL do desafio, se a conferência dele bateu.</li>
           <li>Troque a célula de conferências pela parte 5, que confere as três tabelas.</li>
           <li><b>Run all</b>.</li>
@@ -759,15 +681,88 @@ ORDER BY s.fonte</pre><button class="copy" type="button">copiar</button></div>
 
         <div class="verify"><p class="vh">Deu certo se</p><p>Na conferência, as quatro colunas têm o mesmo número em cada linha: <code>usgs</code> 29.022 e <code>emsc</code> 79.378 (ou os da sua Silver). Uma coluna diferente quer dizer que alguma Gold perdeu ou duplicou linha.</p></div>
 
-        <p class="cmdlabel">O commit, pela interface</p>
-        <ol class="body">
-          <li>Clique no botão do branch, <code>main</code>, no topo do notebook ou do Git folder.</li>
-          <li>A janela mostra <b>um</b> arquivo alterado, <code>notebooks/04_gold.py</code>. Clique nele e leia o diff: verde é o que entrou, vermelho é o que saiu. Num <code>.py</code>, o diff é só código. Num <code>.ipynb</code>, ele também pode trazer os resultados das células.</li>
-          <li>Mensagem: <code>Desafio 3: Gold por magnitude e por região</code>. <b>Commit &amp; Push</b>.</li>
-          <li>No GitHub, abra o repositório &rsaquo; <b>Commits</b>: o commit está lá, com o mesmo diff.</li>
-        </ol>
-        <div class="note"><b>Leia o diff antes de todo push.</b> É ali que aparece a célula de teste esquecida, o <code>LIMIT 10</code> que ficou, o caminho com o seu e-mail. No dia a dia, o diff é o que o colega revisa antes de o código ir para produção.</div>
         <label class="mark"><input type="checkbox" id="chk-a4g2"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="git">
+    <h2>02 &middot; Versionar</h2>
+    <p class="h2big">O projeto no git, pela interface do Databricks</p>
+    <p>Até aqui, cada notebook entrou no workspace por <b>Import</b>: uma cópia solta, sem histórico. Se você muda uma célula e quebra, não há "versão de ontem" para voltar. Se o colega quer o seu código, você manda o arquivo. O git resolve as duas coisas, e o Databricks tem um jeito de usá-lo sem sair do navegador: o <strong>Git folder</strong>.</p>
+
+    <div class="versus">
+      <div class="vs-card bad">
+        <p class="vs-h">Pasta comum do workspace</p>
+        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico<br>&nbsp;&nbsp;notebooks importados à mão</p>
+        <p>O que está ali é a única cópia. Mudou, perdeu o anterior. Ninguém sabe quem mudou o quê, nem quando.</p>
+      </div>
+      <div class="vs-card good">
+        <p class="vs-h">Git folder</p>
+        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico (git)<br>&nbsp;&nbsp;clone de um repositório no GitHub</p>
+        <p>Uma pasta do workspace ligada a um repositório. Você edita e roda os notebooks normalmente, e um botão mostra o que mudou, faz o commit e o push. O GitHub guarda cada versão.</p>
+      </div>
+    </div>
+
+    <p>O projeto vai para um <strong>repositório novo, seu</strong>, no seu GitHub. Ele nasce vazio. Os notebooks que você construiu nas aulas 2 e 3, já com a Gold completa do passo 01, entram nele hoje como primeiro commit, e o resto da aula acrescenta o que falta: o <code>databricks.yml</code>.</p>
+
+    <div class="note"><b>O Databricks precisa de uma credencial para escrever no seu GitHub.</b> Para o push, ele usa um token seu. O token mais seguro é o <i>fine-grained</i>, que só dá acesso ao repositório escolhido e só às permissões marcadas. Ele fica guardado nas configurações do workspace, e nunca aparece em notebook nem no repositório.</div>
+
+    <article class="step" data-id="a4g1" id="pratica-git">
+      <div class="step-head">
+        <span class="step-n">02</span>
+        <div><p class="step-title">Repositório novo, credencial, Git folder e o primeiro commit</p><p class="step-sub">Tudo pelo navegador: GitHub de um lado, Databricks do outro</p></div>
+      </div>
+      <div class="step-body">
+        <p class="cmdlabel">1 &middot; Criar o repositório, no GitHub</p>
+        <ol class="body">
+          <li>No canto de cima, <b>+</b> &rsaquo; <b>New repository</b>.</li>
+          <li><b>Repository name</b>: <code>lakehouse-sismico</code>. <b>Description</b>: <code>Pipeline medalhão de terremotos no Databricks</code>.</li>
+          <li><b>Public</b>. O projeto final é entregue neste repositório, e ele tem que ser público.</li>
+          <li>Ligue <b>Add a README file</b>. Um repositório sem nenhum commit não tem branch, e o Git folder precisa de um <code>main</code> para clonar.</li>
+          <li><b>Create repository</b>. O endereço é <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>.</li>
+        </ol>
+
+        <p class="cmdlabel">2 &middot; Token, no GitHub</p>
+        <ol class="body">
+          <li>Foto do perfil &rsaquo; <b>Settings</b> &rsaquo; <b>Developer settings</b> &rsaquo; <b>Personal access tokens</b> &rsaquo; <b>Fine-grained tokens</b> &rsaquo; <b>Generate new token</b>.</li>
+          <li>Nome <code>databricks-lakehouse</code>, validade até depois de 11/12.</li>
+          <li><b>Repository access</b>: <b>Only select repositories</b>, e escolha o <code>lakehouse-sismico</code>.</li>
+          <li><b>Permissions</b> &rsaquo; <b>Repository permissions</b> &rsaquo; <b>Contents</b>: <b>Read and write</b>. O resto fica como está.</li>
+          <li>Gere e copie o token. O GitHub só o mostra uma vez.</li>
+        </ol>
+
+        <p class="cmdlabel">3 &middot; Credencial, no Databricks</p>
+        <ol class="body">
+          <li>Foto do perfil, no canto de cima à direita &rsaquo; <b>Settings</b> &rsaquo; <b>Linked accounts</b>.</li>
+          <li>Em <b>Git integration</b>, adicione uma credencial: provedor <b>GitHub</b>, opção <b>Personal access token</b>, o seu usuário do GitHub e o token copiado.</li>
+        </ol>
+
+        <p class="cmdlabel">4 &middot; Git folder, no Databricks</p>
+        <ol class="body">
+          <li><b>Workspace</b> &rsaquo; a sua pasta de usuário &rsaquo; <b>Create</b> &rsaquo; <b>Git folder</b>.</li>
+          <li>URL: <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>. O provedor e o nome da pasta são preenchidos sozinhos.</li>
+          <li><b>Create Git folder</b>. Abra a pasta: só tem o <code>README.md</code>, como no GitHub.</li>
+        </ol>
+
+        <p class="cmdlabel">5 &middot; Trazer os notebooks para dentro</p>
+        <ol class="body">
+          <li>Dentro do Git folder, <b>Create</b> &rsaquo; <b>Folder</b>, nome <code>notebooks</code>.</li>
+          <li>Na pasta antiga, <code>lakehouse-sismico</code>, abra os três pontinhos (&#8942;) do <code>bronze_ingestao</code> &rsaquo; <b>Move</b>, e escolha <code>notebooks</code> dentro do Git folder. Repita com o <code>03_silver</code> e o <code>04_gold</code>.</li>
+          <li>O <code>05_gold_desafio</code> fica onde está: no passo 01, o SQL dele já entrou no <code>04_gold</code>.</li>
+        </ol>
+
+        <p class="cmdlabel">6 &middot; O primeiro commit</p>
+        <ol class="body">
+          <li>No topo do Git folder, clique no botão com o nome do branch, <code>main</code>. A janela do git abre e lista <b>três arquivos novos</b>, um por notebook.</li>
+          <li>Clique em cada arquivo e leia o diff: verde é o que entra. Num <code>.py</code>, o diff é só código. Num <code>.ipynb</code>, ele também pode trazer os resultados das células.</li>
+          <li>Mensagem: <code>Notebooks da Bronze, da Silver e da Gold, com o desafio 3</code>. <b>Commit &amp; Push</b>.</li>
+        </ol>
+
+        <div class="verify"><p class="vh">Deu certo se</p><p>No GitHub, o repositório tem a pasta <code>notebooks</code> com os três arquivos, e o histórico tem dois commits: o do README e o seu. Anote a extensão dos arquivos, <code>.py</code> ou <code>.ipynb</code>: depende da configuração do workspace, e o <code>databricks.yml</code> vai precisar dela. No Databricks, o <code>04_gold</code> dentro do Git folder abre como notebook, e não como texto.</p></div>
+        <div class="note"><b>Por que o token só tem <i>Contents</i>?</b> É o mínimo para ler e escrever arquivos e commits. Um token com tudo marcado, se vazar, deixa apagar o repositório, mexer em configurações e ler os seus outros projetos. Permissão mínima é a mesma regra das <i>service principals</i>: cada credencial só pode o que precisa.</div>
+        <div class="note"><b>Leia o diff antes de todo push.</b> É ali que aparece a célula de teste esquecida, o <code>LIMIT 10</code> que ficou, o caminho com o seu e-mail. No dia a dia, o diff é o que o colega revisa antes de o código ir para produção.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4g1"> Marcar como feito</label>
       </div>
     </article>
   </section>
@@ -1001,9 +996,88 @@ targets:
           <li>Botão do branch &rsaquo; o diff mostra <b>um arquivo novo</b>, o <code>databricks.yml</code>. Mensagem <code>Job pipeline_terremotos como bundle</code>. <b>Commit &amp; Push</b>.</li>
           <li>Em <b>Jobs &amp; Pipelines</b>, apague o <code>pipeline_terremotos_ui</code>. Dois Jobs fazendo a mesma coisa é o problema do desafio 2 de novo, agora com Jobs.</li>
         </ol>
-        <div class="verify"><p class="vh">Deu certo se</p><p>O seu repositório no GitHub tem três commits seus: o dos notebooks, o do <code>04_gold</code> e o do <code>databricks.yml</code>. Em <b>Jobs &amp; Pipelines</b> sobra um Job só, o do bundle.</p></div>
-        <div class="note"><b>Prefere o terminal?</b> O mesmo arquivo funciona pela CLI da aula 3: <code>git pull</code> no clone local, depois <code>databricks bundle validate</code>, <code>deploy</code> e <code>run pipeline_terremotos</code>, com <code>-p lakehouse</code>. A interface e a CLI leem o mesmo <code>databricks.yml</code>.</div>
+        <div class="verify"><p class="vh">Deu certo se</p><p>O seu repositório no GitHub tem dois commits seus: o dos notebooks, já com o desafio 3, e o do <code>databricks.yml</code>. Em <b>Jobs &amp; Pipelines</b> sobra um Job só, o do bundle.</p></div>
+        <div class="note"><b>Prefere o terminal?</b> O mesmo <code>databricks.yml</code> funciona pela CLI. O próximo passo mostra como instalar e configurar.</div>
         <label class="mark"><input type="checkbox" id="chk-a4b3"> Marcar como feito</label>
+      </div>
+    </article>
+
+    <article class="step" data-id="a4b4" id="pratica-cli">
+      <div class="step-head">
+        <span class="step-n">07</span>
+        <div><p class="step-title">O mesmo bundle pelo terminal: instalar e configurar</p><p class="step-sub">CLI, perfil de autenticação, validate, deploy e run, no seu computador</p></div>
+      </div>
+      <div class="step-body">
+        <p>Não existe um "instalador de bundle" separado: o bundle é um comando da <strong>Databricks CLI</strong>, o <code>databricks bundle</code>. Instalar o bundle é instalar a CLI, numa versão nova o bastante (0.218 ou mais nova; use a mais recente). Quem instalou na aula 3 só confere a versão e pula para o item 3.</p>
+
+        <p class="cmdlabel">1 &middot; Instalar a CLI (uma das três)</p>
+        <div class="codewrap"><pre># Windows (PowerShell)
+winget install Databricks.DatabricksCLI
+# macOS
+brew tap databricks/tap &amp;&amp; brew install databricks
+# Linux (ou WSL)
+curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh</pre><button class="copy" type="button">copiar</button></div>
+        <p>No Windows, <b>feche e abra o terminal</b> depois do <code>winget</code>: o terminal aberto antes da instalação não enxerga o comando novo.</p>
+
+        <p class="cmdlabel">2 &middot; Conferir a versão, e atualizar se for antiga</p>
+        <div class="codewrap"><pre>databricks -v
+databricks bundle --help
+
+# se a versão for menor que 0.218, ou o "bundle" não existir:
+winget upgrade Databricks.DatabricksCLI     # Windows
+brew upgrade databricks                     # macOS</pre><button class="copy" type="button">copiar</button></div>
+        <p>O <code>databricks bundle --help</code> tem que listar <code>validate</code>, <code>deploy</code>, <code>run</code> e <code>destroy</code>. Se aparecer <code>unknown command "bundle"</code>, a CLI instalada é a antiga, do <code>pip install databricks-cli</code>: desinstale com <code>pip uninstall databricks-cli</code> e instale pelo item 1.</p>
+
+        <p class="cmdlabel">3 &middot; Autenticar e criar o perfil</p>
+        <div class="codewrap"><pre>databricks auth login --host https://&lt;seu-workspace&gt;.cloud.databricks.com --profile lakehouse</pre><button class="copy" type="button">copiar</button></div>
+        <p>O host é o começo da URL do seu workspace, até o <code>.com</code>. O comando abre o navegador, você aprova com a sua conta, e a CLI grava um <strong>perfil</strong> chamado <code>lakehouse</code> no arquivo <code>~/.databrickscfg</code> (no Windows, <code>C:\Users\seu_usuario\.databrickscfg</code>):</p>
+        <div class="codewrap"><pre>[lakehouse]
+host      = https://&lt;seu-workspace&gt;.cloud.databricks.com
+auth_type = databricks-cli</pre></div>
+        <p>O arquivo guarda só o endereço e o tipo de login. O token fica no cache da CLI, fora do repositório. Para conferir:</p>
+        <div class="codewrap"><pre>databricks auth profiles
+databricks current-user me -p lakehouse</pre><button class="copy" type="button">copiar</button></div>
+
+        <p class="cmdlabel">4 &middot; Trazer o projeto para o computador</p>
+        <div class="codewrap"><pre>git clone https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico.git
+cd lakehouse-sismico</pre><button class="copy" type="button">copiar</button></div>
+        <p>É o <em>seu</em> repositório, o do Git folder, já com o <code>databricks.yml</code> do passo 06. Se você já tinha clonado antes, rode <code>git pull</code> para trazer os commits feitos pela interface.</p>
+
+        <p class="cmdlabel">5 &middot; Configurar: dizer ao bundle qual workspace usar</p>
+        <p>O <code>databricks.yml</code> não diz em que workspace o deploy acontece: quem diz é o perfil. Escolha um dos jeitos:</p>
+        <div class="codewrap"><pre># a) o perfil em cada comando
+databricks bundle validate -p lakehouse
+
+# b) o perfil uma vez por terminal
+$env:DATABRICKS_CONFIG_PROFILE = "lakehouse"    # Windows (PowerShell)
+export DATABRICKS_CONFIG_PROFILE=lakehouse      # macOS, Linux, Git Bash</pre><button class="copy" type="button">copiar</button></div>
+        <p>Também dá para fixar o endereço no próprio arquivo, dentro do target:</p>
+        <div class="codewrap"><pre>targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://&lt;seu-workspace&gt;.cloud.databricks.com</pre></div>
+        <p>Funciona, mas o endereço do seu workspace vai para um repositório público. Neste curso, o host fica no perfil e o <code>databricks.yml</code> fica igual para todo mundo.</p>
+
+        <p class="cmdlabel">6 &middot; Validar, publicar e rodar</p>
+        <div class="codewrap"><pre>databricks bundle validate -p lakehouse
+databricks bundle deploy   -p lakehouse
+databricks bundle run pipeline_terremotos -p lakehouse
+
+# rodar com outros parâmetros, sem editar o YAML
+databricks bundle run pipeline_terremotos -p lakehouse --params ano=2025,extrair=nao</pre><button class="copy" type="button">copiar</button></div>
+        <ul class="body">
+          <li><code>validate</code> lê o arquivo, confere a sintaxe e os caminhos, e mostra o nome do bundle, o target, o host e o seu usuário. Não muda nada no workspace.</li>
+          <li><code>deploy</code> envia os notebooks para <code>/Workspace/Users/seu_email/.bundle/lakehouse-sismico/dev</code> e cria ou atualiza o Job. Não roda nada.</li>
+          <li><code>run</code> dispara o Job e acompanha no terminal até terminar, com o link do run.</li>
+          <li><code>-t dev</code> escolhe o target. Como o <code>dev</code> tem <code>default: true</code>, ele pode ficar de fora.</li>
+        </ul>
+
+        <div class="verify"><p class="vh">Deu certo se</p><p>O <code>validate</code> termina com <code>Validation OK!</code> e mostra o host do seu workspace. O <code>deploy</code> termina sem erro, e em <b>Jobs &amp; Pipelines</b> continua existindo <strong>um</strong> <code>[dev seu_nome] pipeline_terremotos</code>: o deploy pelo terminal atualizou o mesmo Job da interface, sem criar outro. O <code>run</code> termina com as cinco tasks em <code>SUCCESS</code>.</p></div>
+        <div class="note"><b>Interface ou terminal?</b> Os dois leem o mesmo <code>databricks.yml</code> e publicam no mesmo lugar. O que muda é de onde vem o arquivo: na interface, do Git folder; no terminal, do seu clone. Mudou no terminal? Commit e push, e depois <b>Pull</b> no Git folder, para os dois não ficarem diferentes. Para apagar tudo o que o bundle criou: <code>databricks bundle destroy -p lakehouse</code>.</div>
+        <div class="note"><b>Windows com Git Bash?</b> Argumentos que começam com <code>/</code> viram caminhos do Windows e quebram com <code>Not Found</code>. Prefixe com <code>MSYS_NO_PATHCONV=1</code>, ou use o PowerShell.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4b4"> Marcar como feito</label>
       </div>
     </article>
   </section>
@@ -1058,7 +1132,7 @@ FONTE = dbutils.widgets.get("fonte")                      # lê o valor que cheg
 
     <article class="step" data-id="a4p1" id="pratica-parametros">
       <div class="step-head">
-        <span class="step-n">07</span>
+        <span class="step-n">08</span>
         <div><p class="step-title">Rodar com outros parâmetros</p><p class="step-sub">Sem editar notebook nem YAML</p></div>
       </div>
       <div class="step-body">
@@ -1124,6 +1198,18 @@ FONTE = dbutils.widgets.get("fonte")                      # lê o valor que cheg
       <p>YAML é indentado com espaços, nunca com tab, e a profundidade decide quem é filho de quem. Um <code>tasks</code> dois espaços à esquerda vira irmão do Job, e não filho. Compare a sua linha com o corte do guia, coluna por coluna.</p>
     </details>
     <details>
+      <summary><code>databricks</code> não é reconhecido, ou <code>unknown command "bundle"</code></summary>
+      <p>O primeiro é terminal aberto antes da instalação: feche e abra de novo. O segundo é CLI antiga, a do <code>pip install databricks-cli</code>, que não tem bundle: <code>pip uninstall databricks-cli</code>, instale pelo <a href="#pratica-cli">passo 07</a> e confira com <code>databricks -v</code> (0.218 ou mais nova). Se continuar, o <code>where databricks</code> (Windows) ou <code>which databricks</code> mostra qual das duas o terminal está achando.</p>
+    </details>
+    <details>
+      <summary>O <code>validate</code> não acha a autenticação, ou diz que vários perfis batem com o host</summary>
+      <p>Faltou dizer qual perfil usar. Passe <code>-p lakehouse</code> em cada comando, ou defina <code>DATABRICKS_CONFIG_PROFILE</code> no terminal. Confira o nome com <code>databricks auth profiles</code>. Login vencido (<code>refresh token is invalid</code>): <code>databricks auth login --profile lakehouse</code> de novo.</p>
+    </details>
+    <details>
+      <summary>O <code>validate</code> diz que não encontrou o <code>databricks.yml</code></summary>
+      <p>O comando roda na pasta errada. Entre na raiz do clone, onde estão o <code>databricks.yml</code> e a pasta <code>notebooks</code>, e rode de novo. Se o arquivo não está lá, faltou o <code>git pull</code> depois do commit feito pela interface.</p>
+    </details>
+    <details>
       <summary>As duas Bronze carregaram a mesma fonte</summary>
       <p>Alguém pôs <code>fonte</code> nos <code>parameters</code> do Job. O parâmetro do Job vence o <code>base_parameters</code>, e as duas tasks recebem o mesmo valor. <code>fonte</code> fica só nas tasks.</p>
     </details>
@@ -1155,6 +1241,23 @@ FONTE = dbutils.widgets.get("fonte")                      # lê o valor que cheg
           <tr><td class="term">depends_on</td><td>As tasks que precisam terminar com sucesso antes desta começar</td></tr>
           <tr><td class="term">targets.dev.mode: development</td><td>Prefixo <code>[dev seu_nome]</code> e deploy isolado na sua pasta</td></tr>
           <tr><td class="term">default: true</td><td>O target usado quando nenhum é escolhido</td></tr>
+          <tr><td class="term">targets.dev.workspace.host</td><td>Opcional: fixa o workspace no arquivo. No curso, o host vem do perfil</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="h2big" style="margin-top:28px">Comandos da CLI</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+        <tbody>
+          <tr><td class="term">databricks -v</td><td>Mostra a versão da CLI. O bundle precisa da 0.218 ou mais nova</td></tr>
+          <tr><td class="term">databricks auth login --host URL --profile p</td><td>Autentica pelo navegador e salva o perfil em <code>~/.databrickscfg</code></td></tr>
+          <tr><td class="term">databricks auth profiles</td><td>Lista os perfis e diz se cada um está válido</td></tr>
+          <tr><td class="term">databricks bundle validate -p p</td><td>Confere o <code>databricks.yml</code> sem mudar nada no workspace</td></tr>
+          <tr><td class="term">databricks bundle deploy -p p</td><td>Envia os arquivos e cria ou atualiza o Job</td></tr>
+          <tr><td class="term">databricks bundle run &lt;job&gt; -p p</td><td>Roda o Job. Com <code>--params ano=2024,extrair=sim</code>, troca os parâmetros do Job</td></tr>
+          <tr><td class="term">databricks bundle summary -p p</td><td>Mostra o que o bundle publicou, com os links</td></tr>
+          <tr><td class="term">databricks bundle destroy -p p</td><td>Apaga o Job e os arquivos que o bundle criou</td></tr>
         </tbody>
       </table>
     </div>

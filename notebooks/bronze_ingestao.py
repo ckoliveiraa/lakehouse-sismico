@@ -64,6 +64,27 @@ FONTES = {
     },
 }
 
+# COMMAND ----------
+
+# MAGIC %md
+# MAGIC ## Os parâmetros: por que cada um existe
+# MAGIC Parâmetro é uma decisão que muda de uma execução para outra **sem mudar o código**. Cada um daqui responde a
+# MAGIC uma situação real do pipeline:
+# MAGIC
+# MAGIC | Parâmetro | O que ele muda | Por que é parâmetro, e não constante |
+# MAGIC |---|---|---|
+# MAGIC | `fonte` | a API, a landing, o checkpoint e a tabela: tudo sai dele | Um notebook atende todas as fontes. No Job, cada task passa a sua em `base_parameters`, e o mesmo código roda duas vezes em paralelo. Ninguém escolhe o checkpoint à mão: é isso que evita o `LOCATION_OVERLAP` do desafio 2. |
+# MAGIC | `ano` | a janela pedida à API e a pasta `ano=AAAA/` | Trazer 2024, ou refazer 2025, é rodar com outro valor. É parâmetro **do Job**: muda para todas as tasks de uma vez. |
+# MAGIC | `extrair` | chamar a API, ou só carregar o que já está na landing | `nao` serve para o plano B, para reprocessar a Bronze sem baixar tudo de novo e para rodar quando a API está fora do ar. O Auto Loader continua sem duplicar. |
+# MAGIC
+# MAGIC **Quem vence** quando o mesmo nome aparece em mais de um lugar:
+# MAGIC
+# MAGIC `parâmetro do Job` (inclusive o *Run now with different parameters*) **>** `base_parameters` da task **>** default do widget
+# MAGIC
+# MAGIC O default do widget (`usgs`, `2025`, `sim`) é para quem roda na mão. No Job, quem decide é o `databricks.yml`.
+
+# COMMAND ----------
+
 dbutils.widgets.dropdown("fonte", "usgs", list(FONTES))
 dbutils.widgets.text("ano", "2025")
 dbutils.widgets.dropdown("extrair", "sim", ["sim", "nao"])

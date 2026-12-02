@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakehouse Sísmico</title>
+<meta name="description" content="Aula 4: o projeto no git pelo Git folder, o desafio 3 completando a Gold, e o mesmo Job montado na interface e num databricks.yml, com o porquê de cada parâmetro da Bronze.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#eef1ee;
+  --surface:#f7f9f7;
+  --sunken:#e4e9e5;
+  --ink:#10171a;
+  --ink-2:#39474a;
+  --ink-3:#6b7b7c;
+  --line:#cdd6cf;
+  --accent:#1a6b52;
+  --accent-soft:#dcebe3;
+  --amber:#a86e05;
+  --amber-soft:#f6ebd2;
+  --danger:#9b3a25;
+  --code-bg:#12191c;
+  --code-ink:#dce7e0;
+  --shadow:0 1px 2px rgba(16,23,26,.06),0 8px 24px -16px rgba(16,23,26,.3);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0d1214;
+    --surface:#141c1f;
+    --sunken:#1b2529;
+    --ink:#e7eee9;
+    --ink-2:#b2c0ba;
+    --ink-3:#7d8d88;
+    --line:#2a383c;
+    --accent:#4fbf94;
+    --accent-soft:#12302a;
+    --amber:#e0a800;
+    --amber-soft:#2e2510;
+    --danger:#e0805f;
+    --code-bg:#080d0f;
+    --code-ink:#cfded6;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0d1214;
+  --surface:#141c1f;
+  --sunken:#1b2529;
+  --ink:#e7eee9;
+  --ink-2:#b2c0ba;
+  --ink-3:#7d8d88;
+  --line:#2a383c;
+  --accent:#4fbf94;
+  --accent-soft:#12302a;
+  --amber:#e0a800;
+  --amber-soft:#2e2510;
+  --danger:#e0805f;
+  --code-bg:#080d0f;
+  --code-ink:#cfded6;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -16px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+code,kbd,pre,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--accent)}
+
+/* ---------- shell ---------- */
+.shell{
+  display:grid;
+  grid-template-columns:262px minmax(0,1fr);
+  gap:44px;
+  max-width:1180px;
+  margin:0 auto;
+  padding-inline:20px;
+  padding-block:0 72px;
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0}
+}
+
+/* ---------- sidebar ---------- */
+.side{
+  position:sticky;
+  top:0;
+  align-self:start;
+  max-height:100vh;
+  overflow-y:auto;
+  padding-block:28px 32px;
+  font-family:Archivo,sans-serif;
+  font-size:13.5px;
+}
+@media (max-width:900px){
+  .side{position:static;max-height:none;border-bottom:1px solid var(--line);margin-bottom:8px}
+}
+.side .brand{
+  font-weight:700;letter-spacing:-.01em;font-size:15px;color:var(--ink);
+  display:flex;align-items:center;gap:8px;margin-bottom:18px;
+}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+.prog-wrap{margin-bottom:20px}
+.prog-label{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px;
+}
+.prog-label b{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}
+.prog-track{height:4px;background:var(--sunken);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;width:0;background:var(--accent);transition:width .35s ease}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+nav a{
+  display:flex;gap:9px;align-items:baseline;
+  text-decoration:none;color:var(--ink-2);
+  padding:5px 8px;border-radius:5px;line-height:1.35;
+}
+nav a:hover{background:var(--sunken);color:var(--ink)}
+nav a .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);flex:none;width:18px}
+.side-foot{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:8px}
+.tbtn{
+  font-family:Archivo,sans-serif;font-size:12px;
+  background:var(--surface);color:var(--ink-2);
+  border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;
+}
+.tbtn:hover{color:var(--ink);border-color:var(--ink-3)}
+
+/* ---------- main ---------- */
+main{padding-block:28px 0;min-width:0}
+.wrap{max-width:68ch}
+
+/* hero */
+.eyebrow{
+  font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 14px;
+}
+h1{
+  font-size:clamp(34px,5.2vw,50px);font-weight:700;letter-spacing:-.025em;
+  line-height:1.04;margin:0 0 18px;text-wrap:balance;
+}
+.lede{font-size:20px;line-height:1.55;color:var(--ink-2);margin:0 0 26px;text-wrap:pretty}
+.facts{
+  display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:10px;
+  background:var(--surface);overflow:hidden;margin-bottom:40px;
+}
+.fact{flex:1 1 130px;padding:13px 16px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+@media (max-width:560px){.fact{flex:1 1 50%;border-bottom:1px solid var(--line)}}
+.fact dt{
+  font-family:Archivo,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 3px;
+}
+.fact dd{margin:0;font-family:Archivo,sans-serif;font-weight:600;font-size:15px;color:var(--ink)}
+
+/* sections */
+section{padding-block:34px 0;scroll-margin-top:16px}
+h2{
+  font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 6px;
+}
+.h2big{
+  font-family:Archivo,sans-serif;font-size:clamp(24px,3.4vw,31px);font-weight:700;
+  letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;color:var(--ink);text-wrap:balance;
+}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em;margin:26px 0 8px}
+p{margin:0 0 15px}
+ul,ol.body{padding-left:20px;margin:0 0 15px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+.small{font-size:15px;color:var(--ink-2)}
+
+/* pipeline diagram */
+.pipe{
+  display:flex;flex-direction:column;gap:0;margin:0 0 12px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:20px;box-shadow:var(--shadow);
+}
+.layer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:520px){.layer{grid-template-columns:minmax(0,1fr);gap:4px}}
+.layer .tag{
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+  padding:5px 8px;border-radius:5px;text-align:center;
+  background:var(--sunken);color:var(--ink-2);
+}
+.layer.l-raw .tag{background:var(--sunken);color:var(--ink-2)}
+.layer.l-ref .tag{background:var(--amber-soft);color:var(--amber)}
+.layer.l-mart .tag{background:var(--accent-soft);color:var(--accent)}
+.layer .desc{font-size:15px;color:var(--ink-2)}
+.layer .desc b{color:var(--ink);font-family:Archivo,sans-serif;font-weight:600}
+.arrow{
+  display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;
+  padding:7px 0;align-items:center;
+}
+@media (max-width:520px){.arrow{grid-template-columns:minmax(0,1fr)}.arrow .stem{display:none}}
+.arrow .stem{display:flex;justify-content:center;color:var(--ink-3);font-size:14px;line-height:1}
+.arrow .what{
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-3);
+}
+.arrow .what em{font-style:normal;color:var(--accent);font-weight:600}
+
+/* steps */
+.step{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:22px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.step.done{border-color:var(--accent);background:var(--surface)}
+.step-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:4px}
+.step-n{
+  font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;
+  background:var(--amber-soft);color:var(--amber);
+  border-radius:6px;padding:4px 8px;flex:none;margin-top:3px;
+}
+.step.done .step-n{background:var(--accent-soft);color:var(--accent)}
+.step-title{font-family:Archivo,sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em;margin:0;line-height:1.25}
+.step-sub{font-size:14.5px;color:var(--ink-3);margin:2px 0 0;font-family:Archivo,sans-serif}
+.step-body{margin-top:14px}
+.step-body > :last-child{margin-bottom:0}
+
+/* figura / diagrama */
+.fig{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:22px 20px 16px;margin:0 0 14px;box-shadow:var(--shadow);
+}
+.fig svg{display:block;width:100%;height:auto}
+.fig-scroll{overflow-x:auto;padding-bottom:4px}
+.fig-scroll svg{min-width:660px}
+.fig-cap{
+  font-size:13.5px;color:var(--ink-3);margin:14px 0 0;text-align:center;
+  padding-top:12px;border-top:1px solid var(--line);
+}
+
+/* duas colunas comparativas */
+.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 16px}
+@media (max-width:620px){.versus{grid-template-columns:minmax(0,1fr)}}
+.vs-card{
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);
+  padding:18px 20px;
+}
+.vs-card.bad{border-color:var(--danger)}
+.vs-card.good{border-color:var(--accent)}
+.vs-h{
+  font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;margin:0 0 10px;
+}
+.vs-card.bad .vs-h{color:var(--danger)}
+.vs-card.good .vs-h{color:var(--accent)}
+.vs-flow{
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink-2);
+  margin:0 0 12px;line-height:1.9;
+}
+.vs-card p{font-size:15px;color:var(--ink-2)}
+.vs-card p:last-child{margin-bottom:0}
+
+/* spec */
+.spec{
+  border:1px solid var(--line);border-radius:12px;background:var(--sunken);
+  padding:20px 22px;margin-bottom:16px;
+}
+.spec-h{
+  font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--amber);margin:0 0 10px;
+}
+.spec ol{margin-bottom:0}
+.spec li{margin-bottom:10px;font-size:15.5px}
+.spec li:last-child{margin-bottom:0}
+.spec-foot{
+  font-size:14.5px;color:var(--ink-3);margin:14px 0 0;
+  padding-top:12px;border-top:1px solid var(--line);
+}
+
+/* spec colapsavel */
+details.spec-det{padding:0;margin-bottom:16px}
+details.spec-det > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+  margin:0;padding:16px 22px;
+}
+details.spec-det > summary::-webkit-details-marker{display:none}
+details.spec-det > summary::before{
+  content:"";width:0;height:0;flex:none;
+  border-left:5px solid currentColor;border-top:4px solid transparent;
+  border-bottom:4px solid transparent;transition:transform .15s ease;
+}
+details.spec-det[open] > summary::before{transform:rotate(90deg)}
+details.spec-det > summary:hover{background:var(--line);border-radius:12px}
+details.spec-det[open] > summary:hover{border-radius:12px 12px 0 0}
+.spec-cue{
+  margin-left:auto;font-size:10px;letter-spacing:.09em;color:var(--ink-3);
+}
+.spec-cue::after{content:"abrir"}
+details.spec-det[open] .spec-cue::after{content:"fechar"}
+details.spec-det > :not(summary){margin-left:22px;margin-right:22px}
+details.spec-det > :last-child{margin-bottom:20px}
+
+/* code */
+pre{
+  background:var(--code-bg);color:var(--code-ink);
+  border-radius:8px;padding:13px 15px;overflow-x:auto;
+  font-size:13.5px;line-height:1.6;margin:0 0 14px;
+}
+pre .c{color:#7d8d88}
+pre .ok{color:#4fbf94}
+code:not(pre code){
+  background:var(--sunken);border-radius:4px;padding:1px 5px;font-size:.87em;color:var(--ink);
+}
+.cmdlabel{
+  font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;
+}
+.codewrap{position:relative}
+.copy{
+  position:absolute;top:8px;right:8px;
+  font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.04em;
+  background:rgba(255,255,255,.08);color:#cfded6;
+  border:1px solid rgba(255,255,255,.16);border-radius:5px;padding:3px 8px;cursor:pointer;
+}
+.copy:hover{background:rgba(255,255,255,.16)}
+
+/* verify block */
+.verify{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  border-radius:0 8px 8px 0;padding:12px 15px;margin:0 0 14px;
+}
+.verify .vh{
+  font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 6px;
+}
+.verify p,.verify ul{margin-bottom:0;font-size:15px}
+.note{
+  border-left:3px solid var(--amber);background:var(--amber-soft);
+  border-radius:0 8px 8px 0;padding:12px 15px;margin:0 0 14px;font-size:15px;
+}
+.note b{font-family:Archivo,sans-serif}
+.note > :last-child{margin-bottom:0}
+
+/* checkbox */
+.mark{
+  display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--line);
+  font-family:Archivo,sans-serif;font-size:14px;color:var(--ink-3);cursor:pointer;user-select:none;
+}
+.mark input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex:none}
+.step.done .mark{color:var(--accent);font-weight:600}
+
+/* aulas */
+.aulas{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.aula{
+  display:grid;grid-template-columns:62px minmax(0,1fr);gap:16px;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px 20px;
+}
+@media (max-width:560px){.aula{grid-template-columns:minmax(0,1fr);gap:8px}}
+.aula .when{
+  font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-3);
+  border-right:1px solid var(--line);padding-right:12px;
+}
+@media (max-width:560px){.aula .when{border-right:0;padding-right:0}}
+.aula .when b{display:block;font-size:22px;color:var(--amber);line-height:1.1;font-weight:600}
+.aula h3{margin:0 0 6px;font-size:18px}
+.aula p{font-size:15px;margin-bottom:10px;color:var(--ink-2)}
+.chal{
+  font-size:14.5px;background:var(--sunken);border-radius:7px;padding:9px 12px;color:var(--ink-2);
+}
+.chal b{font-family:Archivo,sans-serif;color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+
+/* desafios */
+[hidden]{display:none!important}
+.embreve{
+  border:1px dashed var(--line);border-radius:12px;background:var(--sunken);
+  padding:16px 20px;margin:0 0 16px;font-size:15px;color:var(--ink-3);
+}
+.embreve b{font-family:Archivo,sans-serif;color:var(--ink-2)}
+.desafios{display:flex;flex-direction:column;gap:12px}
+.desafio{
+  display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;
+  border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:0 12px 12px 0;background:var(--surface);padding:18px 20px;
+}
+@media (max-width:560px){.desafio{grid-template-columns:minmax(0,1fr);gap:6px}}
+.desafio .de-n{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.desafio .de-n b{display:block;font-size:21px;color:var(--amber);line-height:1.1;letter-spacing:0}
+.desafio h3{margin:0 0 6px;font-size:17px}
+.desafio p{font-size:15.5px;margin-bottom:0;color:var(--ink-2)}
+.desafio p + p{margin-top:8px}
+.desafio .entrega-ex{
+  font-size:13px;color:var(--ink-3);margin-top:8px;
+}
+.desafio .entrega-ex code{font-size:12.5px;line-height:1.7}
+.desafio .entrega{
+  font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-3);
+  margin-top:9px;padding-top:9px;border-top:1px solid var(--line);
+}
+
+/* clock bar */
+.clock{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0 14px;font-family:Archivo,sans-serif;font-size:11px}
+.clock span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;overflow:hidden}
+.c1{background:var(--ink-3)}
+.c2{background:var(--accent)}
+.c3{background:var(--amber)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+th{
+  font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-3);background:var(--sunken);
+}
+td.num{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+td.term{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);white-space:nowrap}
+
+details{border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:12px 16px;margin-bottom:9px}
+summary{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;cursor:pointer;color:var(--ink)}
+summary::marker{color:var(--ink-3)}
+details[open] summary{margin-bottom:9px}
+details p:last-child{margin-bottom:0}
+
+footer{
+  margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+  font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-3);
+}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* ---------- extras: lakehouse ---------- */
+.layer.l-bronze .tag{background:var(--surface);color:var(--ink-2);border:1px solid var(--line)}
+.vs-card .vs-tag{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:600;letter-spacing:.04em;line-height:1;margin:0 0 4px}
+.vs-card.bad .vs-tag{color:var(--danger)}
+.vs-card.good .vs-tag{color:var(--accent)}
+.vs-card .vs-tag-sub{font-family:Archivo,sans-serif;font-size:12.5px;letter-spacing:.06em;color:var(--ink-3);margin:0 0 12px}
+.ia-err td:first-child{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--danger);white-space:nowrap}
+
+/* ---------- extras: aula 2 ---------- */
+.side .back{display:inline-block;margin-bottom:14px;color:var(--ink-3);text-decoration:none;font-size:12.5px}
+.side .back:hover{color:var(--accent)}
+pre .k{color:#e0a800}
+pre .s{color:#8fc7ff}
+pre .hl{background:rgba(224,168,0,.16);border-radius:3px}
+.anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin:0 0 16px}
+@media (max-width:760px){.anat{grid-template-columns:minmax(0,1fr)}}
+.anat pre{margin:0;font-size:12.5px;height:100%}
+.anat ol{margin:0;padding-left:20px;font-size:15px}
+.anat li{margin-bottom:9px}
+.anat li b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600}
+.pre-req{list-style:none;padding:0;margin:0 0 14px}
+.pre-req li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.pre-req li:last-child{border-bottom:0}
+.pre-req .ck{font-family:"JetBrains Mono",monospace;color:var(--accent);flex:none}
+
+/* ---------- extras: aula 3 ---------- */
+.promessas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+@media (max-width:620px){.promessas{grid-template-columns:minmax(0,1fr)}}
+.promessa{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px}
+.promessa .pn{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--amber);font-weight:600;letter-spacing:.06em}
+.promessa h4{margin:2px 0 4px;font-size:16px}
+.promessa p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.wrapterm td.term{white-space:normal;word-break:break-word}
+.mres th{font-size:10px;letter-spacing:.02em;text-transform:none}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<aside class="side">
+  <a class="back" href="index.html">&larr; Todas as aulas</a>
+  <div class="brand"><span class="dot"></span>Lakehouse Sísmico</div>
+
+  <div class="prog-wrap">
+    <div class="prog-label"><span>Seu progresso</span><b id="pct">0/8</b></div>
+    <div class="prog-track"><div class="prog-fill" id="fill"></div></div>
+  </div>
+
+  <nav>
+    <ol>
+      <li><a href="#onde"><span class="n">00</span>Onde paramos</a></li>
+      <li><a href="#git"><span class="n">01</span>O projeto no git</a></li>
+      <li><a href="#pratica-git"><span class="n">&middot;</span>Prática: Git folder</a></li>
+      <li><a href="#desafio3"><span class="n">02</span>Desafio 3 no 04_gold</a></li>
+      <li><a href="#pratica-desafio3"><span class="n">&middot;</span>Prática: Gold completa e push</a></li>
+      <li><a href="#job-ui"><span class="n">03</span>O Job pelo clique</a></li>
+      <li><a href="#pratica-job-ui"><span class="n">&middot;</span>Prática: Job na UI</a></li>
+      <li><a href="#pratica-codigo"><span class="n">&middot;</span>Prática: ver como código</a></li>
+      <li><a href="#bundle"><span class="n">04</span>O mesmo Job em YAML</a></li>
+      <li><a href="#pratica-bundle"><span class="n">&middot;</span>Prática: databricks.yml ao vivo</a></li>
+      <li><a href="#pratica-deploy"><span class="n">&middot;</span>Prática: deploy e push</a></li>
+      <li><a href="#parametros"><span class="n">05</span>Por que esses parâmetros</a></li>
+      <li><a href="#pratica-parametros"><span class="n">&middot;</span>Prática: outros parâmetros</a></li>
+      <li><a href="#depois"><span class="n">06</span>Até o projeto final</a></li>
+      <li><a href="#contagens"><span class="n">A0</span>Contagens esperadas</a></li>
+      <li><a href="#erros"><span class="n">A1</span>Quando quebrar</a></li>
+      <li><a href="#referencia"><span class="n">A2</span>Referência do YAML</a></li>
+    </ol>
+  </nav>
+
+  <div class="side-foot">
+    <button class="tbtn" id="theme" type="button">Tema</button>
+    <button class="tbtn" id="reset" type="button">Zerar progresso</button>
+  </div>
+</aside>
+
+<main>
+<div class="wrap">
+
+  <p class="eyebrow">Trilha Engenheiro de Dados Pleno &middot; Aula 4 de 4 &middot; 02/12</p>
+  <h1>O pipeline vira código: Gold completa, Job parametrizável e o projeto no git</h1>
+  <p class="lede">As três camadas existem, mas moram em notebooks soltos no workspace e num Job que ninguém escreveu. Hoje o projeto vai para o git, pela própria interface do Databricks, e a correção do desafio 3 já entra como o primeiro commit. Depois, o mesmo Job é montado duas vezes: uma clicando, outra num <code>databricks.yml</code> escrito ao vivo. A diferença entre os dois é o assunto da aula. No caminho, cada parâmetro da Bronze ganha o seu porquê.</p>
+
+  <dl class="facts">
+    <div class="fact"><dt>Git</dt><dd>Git folder &middot; repositório seu</dd></div>
+    <div class="fact"><dt>Gold</dt><dd class="mono">por_mes &middot; por_magnitude &middot; por_regiao</dd></div>
+    <div class="fact"><dt>Job</dt><dd class="mono">pipeline_terremotos &middot; 5 tasks</dd></div>
+    <div class="fact"><dt>Parâmetros</dt><dd class="mono">fonte &middot; ano &middot; extrair</dd></div>
+    <div class="fact"><dt>Entrega</dt><dd>projeto final, 11/12</dd></div>
+  </dl>
+
+  <section id="onde">
+    <h2>00 &middot; O ponto de partida</h2>
+    <p class="h2big">Onde paramos</p>
+    <p>Na aula 3, as duas fontes chegaram à mesma Silver com um <code>MERGE</code> que não deixa o passado sobrescrever o presente, e a Gold respondeu à primeira pergunta. O desafio 3 respondeu às outras duas, num notebook separado. O pipeline funciona, mas depende de quem o roda: notebooks importados à mão, sem histórico, e nenhum arquivo que diga como as peças se encaixam.</p>
+
+    <div class="pipe">
+      <div class="layer l-bronze">
+        <span class="tag">bronze</span>
+        <span class="desc"><b>bronze_ingestao</b>, parâmetros <code>fonte</code>, <code>ano</code> e <code>extrair</code>: <b>usgs_raw</b> e <b>emsc_raw</b>.</span>
+      </div>
+      <div class="arrow"><span class="stem">&darr;</span><span class="what">03_silver &middot; <em>PySpark</em>, uma execução por fonte, MERGE pela revisão mais nova</span></div>
+      <div class="layer l-ref">
+        <span class="tag">silver</span>
+        <span class="desc"><b>eventos</b>: chave <code>(fonte, id)</code>. USGS 29.265, EMSC 79.492.</span>
+      </div>
+      <div class="arrow"><span class="stem">&darr;</span><span class="what">04_gold &middot; <em>SQL</em>, hoje com as três tabelas</span></div>
+      <div class="layer l-mart">
+        <span class="tag">gold</span>
+        <span class="desc"><b>terremotos_por_mes</b>, <b>terremotos_por_magnitude</b> e <b>terremotos_por_regiao</b>, por fonte.</span>
+      </div>
+      <div class="arrow"><span class="stem">&darr;</span><span class="what">git &middot; <em>Git folder</em> &middot; Job descrito no <em>databricks.yml</em> &middot; hoje</span></div>
+    </div>
+
+    <div class="clock">
+      <span class="c1" style="flex:1 1 19%">git folder 15min</span>
+      <span class="c1" style="flex:1 1 19%;background:#5b4a8a">desafio 3 15min</span>
+      <span class="c2" style="flex:1 1 19%">Job na UI 15min</span>
+      <span class="c2" style="flex:1 1 31%;background:#14573f">bundle ao vivo 25min</span>
+      <span class="c3" style="flex:1 1 12%">params 10</span>
+    </div>
+    <p class="small">A correção do desafio 3 acontece dentro do Git folder, para que ela mesma seja o primeiro commit da aula. Por isso o git vem antes. Deixe a sua entrega aberta numa aba.</p>
+
+    <article class="step" data-id="a4s0" id="pre-requisitos">
+      <div class="step-head">
+        <span class="step-n">00</span>
+        <div><p class="step-title">Conferir a Silver e a Gold da aula 3</p><p class="step-sub">Um comando no SQL editor, antes de começar</p></div>
+      </div>
+      <div class="step-body">
+        <p class="cmdlabel">Rode no SQL editor</p>
+        <div class="codewrap"><pre>SELECT fonte,
+       count(*)                       AS na_silver,
+       count_if(tipo = 'earthquake')  AS terremotos
+FROM sismos.silver.eventos
+GROUP BY fonte
+ORDER BY fonte;</pre><button class="copy" type="button">copiar</button></div>
+        <div class="verify"><p class="vh">Deu certo se</p><p><code>emsc</code> com 79.492 e 79.378, <code>usgs</code> com 29.265 e 29.022 (ou perto disso, se você extraiu num dia diferente). Faltou o <code>emsc</code>? Rode o <a href="aula-3.html#pratica-emsc"><code>03_silver</code> com <code>fonte = emsc</code></a>. Faltou a Silver inteira? Volte ao <a href="aula-3.html#pratica-silver">passo 03 da aula 3</a>.</p></div>
+        <label class="mark"><input type="checkbox" id="chk-a4s0"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="git">
+    <h2>01 &middot; Versionar</h2>
+    <p class="h2big">O projeto no git, pela interface do Databricks</p>
+    <p>Até aqui, cada notebook entrou no workspace por <b>Import</b>: uma cópia solta, sem histórico. Se você muda uma célula e quebra, não há "versão de ontem" para voltar. Se o colega quer o seu código, você manda o arquivo. O git resolve as duas coisas, e o Databricks tem um jeito de usá-lo sem sair do navegador: o <strong>Git folder</strong>.</p>
+
+    <div class="versus">
+      <div class="vs-card bad">
+        <p class="vs-h">Pasta comum do workspace</p>
+        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico<br>&nbsp;&nbsp;notebooks importados à mão</p>
+        <p>O que está ali é a única cópia. Mudou, perdeu o anterior. Ninguém sabe quem mudou o quê, nem quando.</p>
+      </div>
+      <div class="vs-card good">
+        <p class="vs-h">Git folder</p>
+        <p class="vs-flow">Workspace &rsaquo; lakehouse-sismico (git)<br>&nbsp;&nbsp;clone de um repositório no GitHub</p>
+        <p>Uma pasta do workspace ligada a um repositório. Você edita e roda os notebooks normalmente, e um botão mostra o que mudou, faz o commit e o push. O GitHub guarda cada versão.</p>
+      </div>
+    </div>
+
+    <p>O projeto vai para um <strong>repositório novo, seu</strong>, no seu GitHub. Ele nasce vazio. Os notebooks que você construiu nas aulas 2 e 3 entram nele hoje, como primeiro commit, e o resto da aula acrescenta o que falta: a Gold completa e o <code>databricks.yml</code>.</p>
+
+    <div class="note"><b>O Databricks precisa de uma credencial para escrever no seu GitHub.</b> Para o push, ele usa um token seu. O token mais seguro é o <i>fine-grained</i>, que só dá acesso ao repositório escolhido e só às permissões marcadas. Ele fica guardado nas configurações do workspace, e nunca aparece em notebook nem no repositório.</div>
+
+    <article class="step" data-id="a4g1" id="pratica-git">
+      <div class="step-head">
+        <span class="step-n">01</span>
+        <div><p class="step-title">Repositório novo, credencial, Git folder e o primeiro commit</p><p class="step-sub">Tudo pelo navegador: GitHub de um lado, Databricks do outro</p></div>
+      </div>
+      <div class="step-body">
+        <p class="cmdlabel">1 &middot; Criar o repositório, no GitHub</p>
+        <ol class="body">
+          <li>No canto de cima, <b>+</b> &rsaquo; <b>New repository</b>.</li>
+          <li><b>Repository name</b>: <code>lakehouse-sismico</code>. <b>Description</b>: <code>Pipeline medalhão de terremotos no Databricks</code>.</li>
+          <li><b>Public</b>. O projeto final é entregue neste repositório, e ele tem que ser público.</li>
+          <li>Ligue <b>Add a README file</b>. Um repositório sem nenhum commit não tem branch, e o Git folder precisa de um <code>main</code> para clonar.</li>
+          <li><b>Create repository</b>. O endereço é <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>.</li>
+        </ol>
+
+        <p class="cmdlabel">2 &middot; Token, no GitHub</p>
+        <ol class="body">
+          <li>Foto do perfil &rsaquo; <b>Settings</b> &rsaquo; <b>Developer settings</b> &rsaquo; <b>Personal access tokens</b> &rsaquo; <b>Fine-grained tokens</b> &rsaquo; <b>Generate new token</b>.</li>
+          <li>Nome <code>databricks-lakehouse</code>, validade até depois de 11/12.</li>
+          <li><b>Repository access</b>: <b>Only select repositories</b>, e escolha o <code>lakehouse-sismico</code>.</li>
+          <li><b>Permissions</b> &rsaquo; <b>Repository permissions</b> &rsaquo; <b>Contents</b>: <b>Read and write</b>. O resto fica como está.</li>
+          <li>Gere e copie o token. O GitHub só o mostra uma vez.</li>
+        </ol>
+
+        <p class="cmdlabel">3 &middot; Credencial, no Databricks</p>
+        <ol class="body">
+          <li>Foto do perfil, no canto de cima à direita &rsaquo; <b>Settings</b> &rsaquo; <b>Linked accounts</b>.</li>
+          <li>Em <b>Git integration</b>, adicione uma credencial: provedor <b>GitHub</b>, opção <b>Personal access token</b>, o seu usuário do GitHub e o token copiado.</li>
+        </ol>
+
+        <p class="cmdlabel">4 &middot; Git folder, no Databricks</p>
+        <ol class="body">
+          <li><b>Workspace</b> &rsaquo; a sua pasta de usuário &rsaquo; <b>Create</b> &rsaquo; <b>Git folder</b>.</li>
+          <li>URL: <code>https://github.com/&lt;seu-usuario&gt;/lakehouse-sismico</code>. O provedor e o nome da pasta são preenchidos sozinhos.</li>
+          <li><b>Create Git folder</b>. Abra a pasta: só tem o <code>README.md</code>, como no GitHub.</li>
+        </ol>
+
+        <p class="cmdlabel">5 &middot; Trazer os notebooks para dentro</p>
+        <ol class="body">
+          <li>Dentro do Git folder, <b>Create</b> &rsaquo; <b>Folder</b>, nome <code>notebooks</code>.</li>
+          <li>Na pasta antiga, <code>lakehouse-sismico</code>, abra os três pontinhos (&#8942;) do <code>bronze_ingestao</code> &rsaquo; <b>Move</b>, e escolha <code>notebooks</code> dentro do Git folder. Repita com o <code>03_silver</code> e o <code>04_gold</code>.</li>
+          <li>O <code>05_gold_desafio</code> fica onde está: no passo 02, o SQL dele entra no <code>04_gold</code>.</li>
+        </ol>
+
+        <p class="cmdlabel">6 &middot; O primeiro commit</p>
+        <ol class="body">
+          <li>No topo do Git folder, clique no botão com o nome do branch, <code>main</code>. A janela do git abre e lista <b>três arquivos novos</b>, um por notebook.</li>
+          <li>Mensagem: <code>Notebooks da Bronze, da Silver e da Gold</code>. <b>Commit &amp; Push</b>.</li>
+        </ol>
+
+        <div class="verify"><p class="vh">Deu certo se</p><p>No GitHub, o repositório tem a pasta <code>notebooks</code> com os três arquivos, e o histórico tem dois commits: o do README e o seu. Anote a extensão dos arquivos, <code>.py</code> ou <code>.ipynb</code>: depende da configuração do workspace, e o <code>databricks.yml</code> vai precisar dela. No Databricks, o <code>04_gold</code> dentro do Git folder abre como notebook, e não como texto.</p></div>
+        <div class="note"><b>Por que o token só tem <i>Contents</i>?</b> É o mínimo para ler e escrever arquivos e commits. Um token com tudo marcado, se vazar, deixa apagar o repositório, mexer em configurações e ler os seus outros projetos. Permissão mínima é a mesma regra das <i>service principals</i>: cada credencial só pode o que precisa.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4g1"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="desafio3">
+    <h2>02 &middot; Correção do desafio 3</h2>
+    <p class="h2big">As três perguntas no mesmo notebook, e o primeiro commit</p>
+    <p>O desafio pediu um notebook separado, o <code>05_gold_desafio</code>, para que cada um escrevesse o seu SQL do zero. Na correção, as duas tabelas entram no <code>04_gold</code>, ao lado da <code>terremotos_por_mes</code>: a Gold é uma camada e um passo do pipeline, e o Job vai ter <strong>uma</strong> task de Gold, que recria as três. Três notebooks de Gold seriam três tasks para manter em sincronia, e uma conferência que não consegue ver as três tabelas juntas.</p>
+
+    <h3>Com que força: Gutenberg-Richter e o viés de detecção</h3>
+    <p>A lei de Gutenberg-Richter diz que cada grau a menos de magnitude tem uns <strong>dez vezes mais</strong> terremotos. Ela vale para o chão, não para o catálogo: o catálogo só obedece enquanto enxerga tudo. No grau em que a contagem para de multiplicar por dez, começa o terremoto que a rede não viu. As duas fontes lado a lado mostram onde cada catálogo "fica cego": o EMSC, com as redes regionais da Europa e do Mediterrâneo, continua obedecendo num grau mais baixo que o USGS, que fora dos EUA só cataloga o que a rede global registra.</p>
+    <p>O percentual tem que ser <em>da fonte</em>. Uma janela sem <code>PARTITION BY fonte</code> dividiria pelo total das duas, e o EMSC, com o triplo de linhas, engoliria o USGS no denominador.</p>
+
+    <h3>Onde: a região escondida no texto</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>fonte</th><th>lugar</th><th>regiao</th></tr></thead>
+        <tbody>
+          <tr><td class="term">usgs</td><td><code>140 km E of Petropavlovsk-Kamchatsky, Russia</code></td><td>depois da última vírgula: <code>Russia</code></td></tr>
+          <tr><td class="term">usgs</td><td><code>2025 Kamchatka Peninsula, Russia Earthquake</code></td><td>sem o ano e o <code>Earthquake</code>: <code>Russia</code></td></tr>
+          <tr><td class="term">emsc</td><td><code>TARAPACA, CHILE</code></td><td>depois da última vírgula, com <code>initcap</code>: <code>Chile</code></td></tr>
+          <tr><td class="term">emsc</td><td><code>OFF EAST COAST OF KAMCHATKA</code></td><td>sem vírgula, o texto todo: <code>Off East Coast Of Kamchatka</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>O que fica imperfeito, de propósito: as regiões Flinn-Engdahl do EMSC são geográficas, e não países. <code>Off East Coast Of Kamchatka</code> não vira <code>Russia</code>, e o ranking das duas fontes não casa linha a linha. Normalizar isso pede uma tabela de-para de centenas de regiões, que é trabalho de dimensão, e não de uma Gold. A decisão fica escrita no <code>COMMENT</code> da tabela, e o ranking é por magnitude 5 ou mais, que as duas fontes enxergam no mundo todo.</p>
+
+    <article class="step" data-id="a4g2" id="pratica-desafio3">
+      <div class="step-head">
+        <span class="step-n">02</span>
+        <div><p class="step-title">O <code>04_gold</code> com as três Gold, e o primeiro push</p><p class="step-sub">Dentro do Git folder &middot; colar, rodar, conferir, commit</p></div>
+      </div>
+      <div class="step-body">
+        <ol class="body">
+          <li>Abra o <code>notebooks/04_gold</code> <b>do Git folder</b>.</li>
+          <li>Depois da parte 2 (as fontes lado a lado), crie as partes 3 e 4 abaixo, cada uma numa célula <code>%sql</code>. Pode ser o seu SQL do desafio, se a conferência dele bateu.</li>
+          <li>Troque a célula de conferências pela parte 5, que confere as três tabelas.</li>
+          <li><b>Run all</b>.</li>
+        </ol>
+
+        <details class="spec spec-det">
+          <summary class="spec-h">Parte 3 &middot; terremotos_por_magnitude<span class="spec-cue"></span></summary>
+          <div class="codewrap"><pre>CREATE OR REPLACE TABLE sismos.gold.terremotos_por_magnitude
+COMMENT 'Terremotos por grau inteiro de magnitude e por fonte. O grau 2 começa em 2,5 (filtro da extração). pct_da_fonte soma 100 em cada fonte'
+AS
+SELECT fonte,
+       CAST(floor(magnitude) AS INT)                                        AS grau,
+       count(*)                                                             AS terremotos,
+       round(100 * count(*) / sum(count(*)) OVER (PARTITION BY fonte), 1)   AS pct_da_fonte
+FROM sismos.silver.eventos
+WHERE tipo = 'earthquake'
+GROUP BY ALL
+ORDER BY fonte, grau;
+
+SELECT grau,
+       sum(terremotos) FILTER (WHERE fonte = 'usgs') AS usgs,
+       sum(terremotos) FILTER (WHERE fonte = 'emsc') AS emsc
+FROM sismos.gold.terremotos_por_magnitude
+GROUP BY grau
+ORDER BY grau;</pre><button class="copy" type="button">copiar</button></div>
+        </details>
+
+        <details class="spec spec-det">
+          <summary class="spec-h">Parte 4 &middot; terremotos_por_regiao<span class="spec-cue"></span></summary>
+          <div class="codewrap"><pre>CREATE OR REPLACE TABLE sismos.gold.terremotos_por_regiao
+COMMENT 'Terremotos por região e por fonte. USGS: fim do texto place. EMSC: fim da região Flinn-Engdahl. Ordenar por m5_ou_mais: abaixo de 5 a contagem mede onde há sismógrafo'
+AS
+WITH com_regiao AS (
+  SELECT *,
+         CASE fonte
+           WHEN 'usgs' THEN trim(regexp_replace(
+                              regexp_replace(element_at(split(lugar, ', '), -1), ' Earthquake$', ''),
+                              '^[0-9]{4} ', ''))
+           WHEN 'emsc' THEN initcap(trim(element_at(split(lugar, ', '), -1)))
+         END AS regiao
+  FROM sismos.silver.eventos
+  WHERE tipo = 'earthquake'
+)
+SELECT fonte,
+       regiao,
+       count_if(magnitude >= 5)         AS m5_ou_mais,
+       count(*)                         AS terremotos,
+       max(magnitude)                   AS magnitude_max,
+       round(avg(profundidade_km), 1)   AS profundidade_media_km
+FROM com_regiao
+GROUP BY ALL
+ORDER BY fonte, m5_ou_mais DESC, terremotos DESC;
+
+SELECT * FROM (
+  SELECT *, row_number() OVER (PARTITION BY fonte ORDER BY m5_ou_mais DESC, terremotos DESC) AS posicao
+  FROM sismos.gold.terremotos_por_regiao
+)
+WHERE posicao &lt;= 5
+ORDER BY fonte, posicao;</pre><button class="copy" type="button">copiar</button></div>
+        </details>
+
+        <details class="spec spec-det">
+          <summary class="spec-h">Parte 5 &middot; conferências das três Gold<span class="spec-cue"></span></summary>
+          <div class="codewrap"><pre>SELECT s.fonte,
+       s.na_silver,
+       (SELECT sum(terremotos) FROM sismos.gold.terremotos_por_mes       WHERE fonte = s.fonte) AS por_mes,
+       (SELECT sum(terremotos) FROM sismos.gold.terremotos_por_magnitude WHERE fonte = s.fonte) AS por_magnitude,
+       (SELECT sum(terremotos) FROM sismos.gold.terremotos_por_regiao    WHERE fonte = s.fonte) AS por_regiao
+FROM (SELECT fonte, count(*) AS na_silver FROM sismos.silver.eventos
+      WHERE tipo = 'earthquake' GROUP BY fonte) AS s
+ORDER BY s.fonte</pre><button class="copy" type="button">copiar</button></div>
+        </details>
+
+        <div class="verify"><p class="vh">Deu certo se</p><p>Na conferência, as quatro colunas têm o mesmo número em cada linha: <code>usgs</code> 29.022 e <code>emsc</code> 79.378 (ou os da sua Silver). Uma coluna diferente quer dizer que alguma Gold perdeu ou duplicou linha.</p></div>
+
+        <p class="cmdlabel">O commit, pela interface</p>
+        <ol class="body">
+          <li>Clique no botão do branch, <code>main</code>, no topo do notebook ou do Git folder.</li>
+          <li>A janela mostra <b>um</b> arquivo alterado, <code>notebooks/04_gold.py</code>. Clique nele e leia o diff: verde é o que entrou, vermelho é o que saiu. Num <code>.py</code>, o diff é só código. Num <code>.ipynb</code>, ele também pode trazer os resultados das células.</li>
+          <li>Mensagem: <code>Desafio 3: Gold por magnitude e por região</code>. <b>Commit &amp; Push</b>.</li>
+          <li>No GitHub, abra o repositório &rsaquo; <b>Commits</b>: o commit está lá, com o mesmo diff.</li>
+        </ol>
+        <div class="note"><b>Leia o diff antes de todo push.</b> É ali que aparece a célula de teste esquecida, o <code>LIMIT 10</code> que ficou, o caminho com o seu e-mail. No dia a dia, o diff é o que o colega revisa antes de o código ir para produção.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4g2"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="job-ui">
+    <h2>03 &middot; O jeito do clique</h2>
+    <p class="h2big">O Job pelo clique, para ver o que ele esconde</p>
+    <p>Um Job é um pipeline que a plataforma executa: tasks, a ordem entre elas, os parâmetros e onde rodam. O nosso tem cinco tasks, e o desenho é o mesmo desde a aula 3:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Task</th><th>Notebook</th><th>Parâmetro da task</th><th>Depende de</th></tr></thead>
+        <tbody>
+          <tr><td class="term">bronze_usgs</td><td><code>bronze_ingestao</code></td><td><code>fonte = usgs</code></td><td>&mdash;</td></tr>
+          <tr><td class="term">bronze_emsc</td><td><code>bronze_ingestao</code></td><td><code>fonte = emsc</code></td><td>&mdash;</td></tr>
+          <tr><td class="term">silver_usgs</td><td><code>03_silver</code></td><td><code>fonte = usgs</code></td><td><code>bronze_usgs</code></td></tr>
+          <tr><td class="term">silver_emsc</td><td><code>03_silver</code></td><td><code>fonte = emsc</code></td><td><code>bronze_emsc</code>, <code>silver_usgs</code></td></tr>
+          <tr><td class="term">gold</td><td><code>04_gold</code></td><td>&mdash;</td><td><code>silver_emsc</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>E dois parâmetros do <strong>Job</strong>, que valem para todas as tasks: <code>ano = 2025</code> e <code>extrair = sim</code>. A <code>silver_emsc</code> espera a <code>silver_usgs</code> porque as duas fazem <code>MERGE</code> na mesma tabela, e dois ao mesmo tempo podem dar <code>ConcurrentAppendException</code>. As Bronze rodam em paralelo: cada fonte tem a sua tabela.</p>
+
+    <article class="step" data-id="a4j1" id="pratica-job-ui">
+      <div class="step-head">
+        <span class="step-n">03</span>
+        <div><p class="step-title">Montar o <code>pipeline_terremotos</code> na interface</p><p class="step-sub">Jobs &amp; Pipelines &middot; cinco tasks, dois parâmetros do Job</p></div>
+      </div>
+      <div class="step-body">
+        <ol class="body">
+          <li><b>Jobs &amp; Pipelines</b> &rsaquo; <b>Create</b> &rsaquo; <b>Job</b>. No topo, renomeie para <code>pipeline_terremotos_ui</code>: o sufixo <code>_ui</code> separa este do Job do bundle, mais tarde.</li>
+          <li>Primeira task: nome <code>bronze_usgs</code>, tipo <b>Notebook</b>, source <b>Workspace</b>, path <code>notebooks/bronze_ingestao</code> <b>dentro do Git folder</b>, compute <b>Serverless</b>. Em <b>Parameters</b>, adicione <code>fonte</code> = <code>usgs</code>. <b>Create task</b>.</li>
+          <li><b>Add task</b> &rsaquo; <b>Notebook</b>: <code>bronze_emsc</code>, o mesmo notebook, <code>fonte</code> = <code>emsc</code>. Em <b>Depends on</b>, remova a dependência que a interface põe sozinha: as Bronze são independentes.</li>
+          <li>As três que faltam, como na tabela acima. Em <b>Depends on</b>, a <code>silver_emsc</code> recebe duas.</li>
+          <li>No painel da direita, <b>Job parameters</b> &rsaquo; <b>Edit parameters</b>: <code>ano</code> = <code>2025</code> e <code>extrair</code> = <code>nao</code>. Hoje, <code>nao</code>: os arquivos já estão na landing, e não precisamos chamar as APIs de novo.</li>
+          <li><b>Run now</b>.</li>
+        </ol>
+        <div class="verify"><p class="vh">Deu certo se</p><p>Em <b>Runs</b>, o grafo mostra as cinco tasks verdes, com as duas Bronze lado a lado. Clique na <code>bronze_usgs</code> e veja a saída do notebook: <code>fonte=usgs  ano=2025  extrair=False</code> e <code>nesta execução: 0 linhas</code>. A Bronze e a Silver não mudaram, e a Gold foi recriada.</p></div>
+        <p>Agora conte os cliques. O path completo foi escolhido cinco vezes, e o compute também. <code>fonte</code> foi digitado quatro vezes. Se a <code>silver_emsc</code> perdesse a dependência da <code>silver_usgs</code>, nada avisaria até o dia de um <code>ConcurrentAppendException</code>. E nada disso está no git: se alguém mudar um parâmetro amanhã, não há como saber o que mudou.</p>
+        <label class="mark"><input type="checkbox" id="chk-a4j1"> Marcar como feito</label>
+      </div>
+    </article>
+
+    <article class="step" data-id="a4j2" id="pratica-codigo">
+      <div class="step-head">
+        <span class="step-n">04</span>
+        <div><p class="step-title">O Job clicado também é código</p><p class="step-sub">Ver como YAML o que a interface montou</p></div>
+      </div>
+      <div class="step-body">
+        <p>Na página do Job, abra o menu de três pontinhos (&#8942;) no topo e escolha <b>View as code</b>, formato <b>YAML</b>. A interface é um editor de um objeto que sempre foi texto. Repare em três coisas:</p>
+        <ul class="body">
+          <li><b>O caminho é absoluto, com o seu e-mail:</b> <code>/Workspace/Users/voce@.../lakehouse-sismico/notebooks/bronze_ingestao</code>. No workspace do colega, este Job não acha nenhum notebook.</li>
+          <li><b>Tem coisa que você não escolheu:</b> campos com valor padrão, um ambiente por task. Tudo isso a interface decidiu por você.</li>
+          <li><b>Não tem para onde ir.</b> O texto existe, mas não mora no repositório. A próxima mudança clicada não deixa rastro.</li>
+        </ul>
+        <div class="verify"><p class="vh">Deu certo se</p><p>Você acha no YAML as cinco <code>task_key</code>, os dois <code>parameters</code> do Job e os <code>depends_on</code>. É esse mesmo desenho que a gente vai escrever na próxima seção, do zero e do jeito certo.</p></div>
+        <label class="mark"><input type="checkbox" id="chk-a4j2"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="bundle">
+    <h2>04 &middot; O jeito do código</h2>
+    <p class="h2big">O mesmo Job, escrito num <code>databricks.yml</code></p>
+    <p>Um <strong>bundle</strong> é um arquivo YAML, na raiz do repositório, que descreve o que deve existir no workspace: Jobs, tasks, parâmetros e os notebooks que eles usam. O <b>deploy</b> faz o workspace ficar igual ao arquivo. Rodar o deploy de novo não duplica nada: ele compara e ajusta. O Job deixa de ser algo que alguém montou e passa a ser algo que o repositório declara.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Job pela UI</th><th>Job no databricks.yml</th></tr></thead>
+        <tbody>
+          <tr><td><b>Onde mora</b></td><td>Só no workspace</td><td>No git, ao lado dos notebooks que ele roda</td></tr>
+          <tr><td><b>Histórico</b></td><td>"Quem mudou o parâmetro?" Ninguém sabe</td><td>Cada mudança é um commit, com autor, data e diff</td></tr>
+          <tr><td><b>Revisão</b></td><td>A mudança vale no clique</td><td>O colega lê o diff antes do deploy</td></tr>
+          <tr><td><b>Caminho do notebook</b></td><td>Absoluto, com o seu e-mail</td><td>Relativo: <code>./notebooks/bronze_ingestao.py</code></td></tr>
+          <tr><td><b>Outro workspace</b></td><td>Refazer clique a clique</td><td>Clonar e dar deploy</td></tr>
+          <tr><td><b>Dev e produção</b></td><td>Dois Jobs montados à mão, que divergem</td><td>Um arquivo, um <code>target</code> para cada</td></tr>
+          <tr><td><b>Erro</b></td><td>Aparece quando roda</td><td>Boa parte aparece no <code>validate</code>, antes</td></tr>
+          <tr><td><b>Agente de código</b></td><td>Não clica bem</td><td>Lê e edita o arquivo, e você revisa o diff</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A interface continua útil: para explorar, para ver um run, para entender um Job que alguém montou. O que vai para produção mora no repositório.</p>
+
+    <article class="step" data-id="a4b1" id="pratica-bundle">
+      <div class="step-head">
+        <span class="step-n">05</span>
+        <div><p class="step-title">Escrever o <code>databricks.yml</code>, ao vivo</p><p class="step-sub">Na raiz do Git folder &middot; em três cortes, com um deploy em cada</p></div>
+      </div>
+      <div class="step-body">
+        <p>Na raiz do Git folder, <b>Create</b> &rsaquo; <b>File</b>, nome <code>databricks.yml</code>. O Databricks reconhece o arquivo como bundle e abre, ao lado, o painel de deploy: é dali que saem o <b>Deploy</b> e o <b>Run</b> desta seção. A gente constrói o arquivo em três cortes, e dá deploy em cada um, para ver o Job crescer.</p>
+
+        <p class="cmdlabel">Corte 1 &middot; o esqueleto e uma task</p>
+        <div class="codewrap"><pre>bundle:
+  name: lakehouse-sismico
+
+resources:
+  jobs:
+    pipeline_terremotos:
+      name: pipeline_terremotos
+      tasks:
+        - task_key: bronze_usgs
+          notebook_task:
+            notebook_path: ./notebooks/bronze_ingestao.py
+            base_parameters:
+              fonte: usgs
+
+targets:
+  dev:
+    mode: development
+    default: true</pre><button class="copy" type="button">copiar</button></div>
+        <ul class="body">
+          <li><code>bundle.name</code>: o nome do projeto. É ele que separa um bundle do outro no workspace.</li>
+          <li><code>resources.jobs</code>: cada chave é um Job. <code>pipeline_terremotos</code> é o nome interno, e <code>name</code> é o que aparece na tela.</li>
+          <li><code>notebook_path</code> é relativo ao <code>databricks.yml</code>, com a extensão <code>.py</code> do arquivo no repositório. Sem cluster declarado, a task roda em serverless.</li>
+          <li><code>targets.dev</code> com <code>mode: development</code>: o Job ganha o prefixo <code>[dev seu_nome]</code> e os arquivos vão para a sua pasta. Dois alunos no mesmo workspace não pisam um no outro.</li>
+        </ul>
+        <p><b>Deploy</b>, com o target <code>dev</code>. Em <b>Jobs &amp; Pipelines</b> aparece <code>[dev seu_nome] pipeline_terremotos</code>, com uma task.</p>
+
+        <p class="cmdlabel">Corte 2 &middot; a segunda fonte e os parâmetros do Job</p>
+        <div class="codewrap"><pre>    pipeline_terremotos:
+      name: pipeline_terremotos
+      max_concurrent_runs: 1
+      parameters:
+        - name: ano
+          default: "2025"
+        - name: extrair
+          default: "nao"
+      tasks:
+        - task_key: bronze_usgs
+          notebook_task:
+            notebook_path: ./notebooks/bronze_ingestao.py
+            base_parameters:
+              fonte: usgs
+        - task_key: bronze_emsc
+          notebook_task:
+            notebook_path: ./notebooks/bronze_ingestao.py
+            base_parameters:
+              fonte: emsc</pre><button class="copy" type="button">copiar</button></div>
+        <ul class="body">
+          <li>Duas tasks, <strong>o mesmo notebook</strong>, e só <code>fonte</code> muda. É a correção do desafio 2 virando desenho de Job.</li>
+          <li><code>parameters</code>, no nível do Job, valem para todas as tasks: <code>ano</code> e <code>extrair</code> são escritos uma vez só, e não cinco.</li>
+          <li>Os valores vão entre aspas: parâmetro é sempre texto, e o notebook converte (<code>int(...)</code>, <code>== "sim"</code>).</li>
+          <li><code>max_concurrent_runs: 1</code>: se o run de ontem ainda estiver rodando, o de hoje não começa por cima dele.</li>
+        </ul>
+        <p><b>Deploy</b> de novo. O Job é <em>atualizado</em>, e não duplicado: agora com duas tasks e dois parâmetros.</p>
+
+        <p class="cmdlabel">Corte 3 &middot; Silver, Gold e a ordem entre elas</p>
+        <div class="codewrap"><pre>        - task_key: silver_usgs
+          depends_on: [{ task_key: bronze_usgs }]
+          notebook_task:
+            notebook_path: ./notebooks/03_silver.py
+            base_parameters:
+              fonte: usgs
+        # as duas fontes fazem MERGE na mesma tabela: uma de cada vez
+        - task_key: silver_emsc
+          depends_on: [{ task_key: bronze_emsc }, { task_key: silver_usgs }]
+          notebook_task:
+            notebook_path: ./notebooks/03_silver.py
+            base_parameters:
+              fonte: emsc
+        - task_key: gold
+          depends_on: [{ task_key: silver_emsc }]
+          notebook_task:
+            notebook_path: ./notebooks/04_gold.py</pre><button class="copy" type="button">copiar</button></div>
+        <p>A ordem que na interface ficava escondida num campo de cada task agora está escrita, e o comentário diz <em>por que</em> a <code>silver_emsc</code> espera. Quem ler o arquivo daqui a seis meses não precisa redescobrir o <code>ConcurrentAppendException</code>.</p>
+
+        <details class="spec spec-det">
+          <summary class="spec-h">O databricks.yml completo, depois dos três cortes<span class="spec-cue"></span></summary>
+          <div class="codewrap"><pre>bundle:
+  name: lakehouse-sismico
+
+resources:
+  jobs:
+    pipeline_terremotos:
+      name: pipeline_terremotos
+      max_concurrent_runs: 1
+      parameters:
+        - name: ano
+          default: "2025"
+        - name: extrair
+          default: "nao"
+      tasks:
+        - task_key: bronze_usgs
+          notebook_task:
+            notebook_path: ./notebooks/bronze_ingestao.py
+            base_parameters:
+              fonte: usgs
+        - task_key: bronze_emsc
+          notebook_task:
+            notebook_path: ./notebooks/bronze_ingestao.py
+            base_parameters:
+              fonte: emsc
+
+        - task_key: silver_usgs
+          depends_on: [{ task_key: bronze_usgs }]
+          notebook_task:
+            notebook_path: ./notebooks/03_silver.py
+            base_parameters:
+              fonte: usgs
+        # as duas fontes fazem MERGE na mesma tabela: uma de cada vez
+        - task_key: silver_emsc
+          depends_on: [{ task_key: bronze_emsc }, { task_key: silver_usgs }]
+          notebook_task:
+            notebook_path: ./notebooks/03_silver.py
+            base_parameters:
+              fonte: emsc
+
+        - task_key: gold
+          depends_on: [{ task_key: silver_emsc }]
+          notebook_task:
+            notebook_path: ./notebooks/04_gold.py
+
+targets:
+  dev:
+    mode: development
+    default: true</pre><button class="copy" type="button">copiar</button></div>
+          <p class="spec-foot">Se os seus notebooks foram para o git como <code>.ipynb</code>, troque a extensão nos cinco <code>notebook_path</code>.</p>
+        </details>
+        <div class="verify"><p class="vh">Deu certo se</p><p>Depois do terceiro deploy, o <code>[dev seu_nome] pipeline_terremotos</code> tem o mesmo grafo do <code>pipeline_terremotos_ui</code>: cinco tasks, as Bronze em paralelo, a <code>silver_emsc</code> com duas setas chegando. E continua sendo <strong>um</strong> Job, e não três.</p></div>
+        <label class="mark"><input type="checkbox" id="chk-a4b1"> Marcar como feito</label>
+      </div>
+    </article>
+
+    <article class="step" data-id="a4b3" id="pratica-deploy">
+      <div class="step-head">
+        <span class="step-n">06</span>
+        <div><p class="step-title">Rodar, dar push e aposentar o Job da UI</p><p class="step-sub">O Job agora vem do repositório</p></div>
+      </div>
+      <div class="step-body">
+        <ol class="body">
+          <li>No painel do bundle, <b>Run</b> no <code>pipeline_terremotos</code>. As cinco tasks ficam verdes, como no Job da UI.</li>
+          <li>Botão do branch &rsaquo; o diff mostra <b>um arquivo novo</b>, o <code>databricks.yml</code>. Mensagem <code>Job pipeline_terremotos como bundle</code>. <b>Commit &amp; Push</b>.</li>
+          <li>Em <b>Jobs &amp; Pipelines</b>, apague o <code>pipeline_terremotos_ui</code>. Dois Jobs fazendo a mesma coisa é o problema do desafio 2 de novo, agora com Jobs.</li>
+        </ol>
+        <div class="verify"><p class="vh">Deu certo se</p><p>O seu repositório no GitHub tem três commits seus: o dos notebooks, o do <code>04_gold</code> e o do <code>databricks.yml</code>. Em <b>Jobs &amp; Pipelines</b> sobra um Job só, o do bundle.</p></div>
+        <div class="note"><b>Prefere o terminal?</b> O mesmo arquivo funciona pela CLI da aula 3: <code>git pull</code> no clone local, depois <code>databricks bundle validate</code>, <code>deploy</code> e <code>run pipeline_terremotos</code>, com <code>-p lakehouse</code>. A interface e a CLI leem o mesmo <code>databricks.yml</code>.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4b3"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="parametros">
+    <h2>05 &middot; O desenho do notebook</h2>
+    <p class="h2big">Por que a Bronze tem esses três parâmetros</p>
+    <p>Parâmetro é uma decisão que muda de uma execução para outra <strong>sem mudar o código</strong>. Um parâmetro a mais é uma opção a mais para quem opera, e um a menos é uma edição de notebook a mais. Cada um dos três da Bronze existe por causa de uma situação real:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Parâmetro</th><th>O que ele muda</th><th>Por que é parâmetro, e não constante</th><th>No Job</th></tr></thead>
+        <tbody>
+          <tr><td class="term">fonte</td><td>A API, a landing, o checkpoint e a tabela: tudo sai dele</td><td>Um notebook atende todas as fontes. Ninguém escolhe o checkpoint à mão, e isso é o que evita o <code>LOCATION_OVERLAP</code> do desafio 2.</td><td>Na task, em <code>base_parameters</code>: muda de task para task</td></tr>
+          <tr><td class="term">ano</td><td>A janela pedida à API e a pasta <code>ano=AAAA/</code></td><td>Trazer 2024, ou refazer 2025, é rodar com outro valor.</td><td>No Job: o mesmo para todas as tasks</td></tr>
+          <tr><td class="term">extrair</td><td>Chamar a API, ou só carregar o que já está na landing</td><td>Plano B, reprocessar a Bronze sem baixar tudo de novo, rodar com a API fora do ar.</td><td>No Job: o mesmo para todas as tasks</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A pergunta que decide onde cada um mora é: <em>ele muda entre as tasks, ou entre as execuções?</em> <code>fonte</code> muda entre as tasks: a <code>bronze_usgs</code> é sempre <code>usgs</code>, e por isso fica fixo na task. <code>ano</code> e <code>extrair</code> mudam entre as execuções, e precisam mudar para todas as tasks juntas: uma execução com a Bronze do USGS em 2024 e a do EMSC em 2025 não faz sentido.</p>
+
+    <h3>O Job só parametriza o que o notebook expõe</h3>
+    <p>O Job não injeta nada no código: ele entrega valores com um nome, e quem decide o que fazer com eles é o notebook. No <code>bronze_ingestao</code>, isso acontece nas linhas dos widgets:</p>
+    <div class="codewrap"><pre>dbutils.widgets.dropdown("fonte", "usgs", list(FONTES))   # cria o parâmetro, com default
+FONTE = dbutils.widgets.get("fonte")                      # lê o valor que chegou</pre></div>
+    <p>Por isso a parametrização começa no notebook, e não no Job: foi a Bronze da aula 3, com a fonte como widget, que tornou possível o Job de hoje. Quatro detalhes:</p>
+    <ul class="body">
+      <li><b>O nome tem que ser idêntico.</b> O <code>fonte</code> do <code>base_parameters</code> só chega se o notebook lê <code>widgets.get("fonte")</code>. Um <code>Fonte</code> ou <code>fonte_dado</code> no YAML não dá erro: o notebook usa o default do widget, <code>usgs</code>, e as duas Bronze carregam a mesma fonte sem avisar ninguém.</li>
+      <li><b>Parâmetro que ninguém lê é ignorado sem aviso.</b> O Job manda <code>ano</code> e <code>extrair</code> para as cinco tasks, inclusive para a <code>03_silver</code> e a <code>04_gold</code>, que não leem nenhum dos dois. Não quebra nada, e é isso que permite ter parâmetro no nível do Job.</li>
+      <li><b>O valor chega sempre como texto.</b> Por isso o notebook faz <code>int(...)</code> no <code>ano</code> e <code>== "sim"</code> no <code>extrair</code>, e o YAML põe os valores entre aspas.</li>
+      <li><b>O widget não é obrigatório para o Job, mas é para quem roda na mão.</b> Dentro do Job, o <code>widgets.get("fonte")</code> funciona mesmo sem a linha que cria o widget, porque o valor veio de fora. Sem ela, o <b>Run all</b> interativo quebra por falta de valor. O widget dá o default e a caixa no topo do notebook, e faz o mesmo código rodar igual na mão e no Job.</li>
+    </ul>
+
+    <h3>Quem vence</h3>
+    <p>O mesmo nome pode aparecer em três lugares. Quando aparece, vale o de cima:</p>
+    <div class="pipe">
+      <div class="layer l-mart">
+        <span class="tag">1 &middot; Job</span>
+        <span class="desc"><b>parameters</b> do Job, ou o valor digitado em <b>Run now with different parameters</b>. Vale para todas as tasks.</span>
+      </div>
+      <div class="arrow"><span class="stem">&darr;</span><span class="what">se o Job não define este nome</span></div>
+      <div class="layer l-ref">
+        <span class="tag">2 &middot; task</span>
+        <span class="desc"><b>base_parameters</b> da task. Vale só para ela.</span>
+      </div>
+      <div class="arrow"><span class="stem">&darr;</span><span class="what">se ninguém mandou nada</span></div>
+      <div class="layer l-bronze">
+        <span class="tag">3 &middot; widget</span>
+        <span class="desc"><b>default do widget</b>, no próprio notebook: <code>usgs</code>, <code>2025</code>, <code>sim</code>. É o valor de quem roda na mão.</span>
+      </div>
+    </div>
+    <p>É por isso que <code>fonte</code> <strong>não</strong> pode virar parâmetro do Job: ele passaria por cima do <code>base_parameters</code> das tasks, e as duas Bronze carregariam a mesma fonte.</p>
+
+    <article class="step" data-id="a4p1" id="pratica-parametros">
+      <div class="step-head">
+        <span class="step-n">07</span>
+        <div><p class="step-title">Rodar com outros parâmetros</p><p class="step-sub">Sem editar notebook nem YAML</p></div>
+      </div>
+      <div class="step-body">
+        <ol class="body">
+          <li>No <code>[dev seu_nome] pipeline_terremotos</code>, abra a seta ao lado de <b>Run now</b> &rsaquo; <b>Run now with different parameters</b>.</li>
+          <li><code>extrair</code> = <code>nao</code>, <code>ano</code> = <code>2025</code>. Rode.</li>
+          <li>Abra a <code>bronze_emsc</code> do run e leia a primeira saída do notebook.</li>
+        </ol>
+        <div class="verify"><p class="vh">Deu certo se</p><p>A saída diz <code>fonte=emsc  ano=2025  extrair=False</code>: <code>fonte</code> veio da task, <code>ano</code> e <code>extrair</code> vieram do Job. Na carga, <code>nesta execução: 0 linhas</code>. Na Silver, o <code>MERGE</code> com zero linhas mexidas. A Gold foi recriada com os mesmos números. O pipeline inteiro rodou de novo e nada duplicou.</p></div>
+        <div class="note"><b>Pergunta para a turma: e com <code>ano = 2024</code> e <code>extrair = sim</code>?</b> Pense antes de rodar. A Bronze baixa doze arquivos novos, em <code>ano=2024/</code>, e o Auto Loader carrega só eles. A Silver ganha os eventos de 2024 pelo <code>MERGE</code>, e a Gold passa a ter 24 meses por fonte. Nenhuma linha de 2025 é tocada. É a mesma idempotência das aulas 2 e 3, agora no pipeline inteiro. Só não rode em aula: as contagens deste guia são de 2025.</div>
+        <div class="note"><b>E por que o <code>default</code> do <code>extrair</code> no Job é <code>nao</code>, se no widget é <code>sim</code>?</b> Com <code>sim</code>, o Job rebaixaria os doze meses todo dia, e o Auto Loader ignoraria os arquivos regravados com o mesmo nome: 24 chamadas às APIs para gravar zero linhas. O widget é para quem roda a primeira vez, na mão. O Job decide pelo que faz sentido todo dia. Trazer só o que mudou desde ontem é a carga incremental, e fica como extensão no projeto final.</div>
+        <label class="mark"><input type="checkbox" id="chk-a4p1"> Marcar como feito</label>
+      </div>
+    </article>
+  </section>
+
+  <section id="depois">
+    <h2>06 &middot; Daqui para frente</h2>
+    <p class="h2big">Até o projeto final</p>
+    <p>O lakehouse está completo e versionado: três camadas, cinco tasks, um <code>databricks.yml</code> e o histórico no seu repositório. O projeto final parte daqui, e é esse repositório que você entrega.</p>
+    <ul class="body">
+      <li><b>09/12, quarta, 19h</b>: aula de dúvidas. Traga o erro na tela.</li>
+      <li><b>11/12, sexta</b>: entrega do projeto final. Calendário e detalhes na <a href="projeto-final.html">página do projeto final</a>.</li>
+    </ul>
+  </section>
+
+  <section id="contagens">
+    <h2>A0 &middot; Anexo</h2>
+    <p class="h2big">Contagens esperadas</p>
+    <p>USGS calculado sobre a extração de <strong>06/11/2026</strong>, EMSC sobre a de <strong>23/11/2026</strong>. O que precisa bater é a Gold com a <em>sua</em> Silver.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Onde</th><th style="text-align:right">usgs</th><th style="text-align:right">emsc</th></tr></thead>
+        <tbody>
+          <tr><td class="term">silver.eventos, todas</td><td class="num">29.265</td><td class="num">79.492</td></tr>
+          <tr><td class="term">silver.eventos, earthquake</td><td class="num">29.022</td><td class="num">79.378</td></tr>
+          <tr><td class="term">sum(terremotos) em cada uma das três Gold</td><td class="num">29.022</td><td class="num">79.378</td></tr>
+          <tr><td class="term">linhas novas na Bronze, run com extrair=nao</td><td class="num">0</td><td class="num">0</td></tr>
+          <tr><td class="term">linhas mexidas no MERGE, mesmo run</td><td class="num">0</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="erros">
+    <h2>A1 &middot; Anexo</h2>
+    <p class="h2big">Quando quebrar</p>
+
+    <details>
+      <summary>O push falha com erro de permissão ou de credencial</summary>
+      <p>O token não tem acesso ao <code>lakehouse-sismico</code> ou não tem <b>Contents: Read and write</b>, ou o Git folder aponta para outro repositório. Confira a URL do Git folder: tem que ter o <em>seu</em> usuário. Se o token estiver errado, gere outro e troque em <b>Settings</b> &rsaquo; <b>Linked accounts</b>.</p>
+    </details>
+    <details>
+      <summary>O push é recusado porque o remoto tem commits que você não tem</summary>
+      <p>Alguém (ou você, pela página do GitHub) mudou o repositório depois do seu último pull. Na janela do git, <b>Pull</b> primeiro, depois <b>Commit &amp; Push</b>.</p>
+    </details>
+    <details>
+      <summary>O deploy diz que o notebook não existe</summary>
+      <p>O <code>notebook_path</code> é relativo ao <code>databricks.yml</code> e leva a extensão do arquivo no repositório: <code>./notebooks/bronze_ingestao.py</code>, ou <code>.ipynb</code> se foi assim que o seu workspace salvou. Confira no GitHub. O <code>databricks.yml</code> tem que estar na raiz do Git folder, ao lado da pasta <code>notebooks</code>.</p>
+    </details>
+    <details>
+      <summary>O deploy reclama da indentação ou de um campo desconhecido</summary>
+      <p>YAML é indentado com espaços, nunca com tab, e a profundidade decide quem é filho de quem. Um <code>tasks</code> dois espaços à esquerda vira irmão do Job, e não filho. Compare a sua linha com o corte do guia, coluna por coluna.</p>
+    </details>
+    <details>
+      <summary>As duas Bronze carregaram a mesma fonte</summary>
+      <p>Alguém pôs <code>fonte</code> nos <code>parameters</code> do Job. O parâmetro do Job vence o <code>base_parameters</code>, e as duas tasks recebem o mesmo valor. <code>fonte</code> fica só nas tasks.</p>
+    </details>
+    <details>
+      <summary><code>ConcurrentAppendException</code> na Silver</summary>
+      <p>A <code>silver_emsc</code> perdeu a dependência da <code>silver_usgs</code>, e os dois <code>MERGE</code> rodaram juntos. Volte o <code>depends_on</code> com as duas tasks. O <code>MERGE</code> que falhou não gravou nada pela metade: é só rodar de novo.</p>
+    </details>
+    <details>
+      <summary>Tenho dois <code>pipeline_terremotos</code> na lista</summary>
+      <p>Um é o <code>[dev seu_nome]</code>, do bundle. O outro é o da UI, ou um Job antigo da aula 3. Apague o que não tem o prefixo <code>[dev ...]</code>.</p>
+    </details>
+  </section>
+
+  <section id="referencia">
+    <h2>A2 &middot; Anexo</h2>
+    <p class="h2big">Referência do <code>databricks.yml</code></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Chave</th><th>O que é</th></tr></thead>
+        <tbody>
+          <tr><td class="term">bundle.name</td><td>O nome do projeto no workspace</td></tr>
+          <tr><td class="term">resources.jobs.&lt;chave&gt;</td><td>Um Job. A chave é o nome interno, usado no <code>run</code></td></tr>
+          <tr><td class="term">name</td><td>O nome que aparece em Jobs &amp; Pipelines</td></tr>
+          <tr><td class="term">parameters</td><td>Parâmetros do Job: valem para todas as tasks e vencem o <code>base_parameters</code></td></tr>
+          <tr><td class="term">max_concurrent_runs</td><td>Quantos runs do Job podem rodar ao mesmo tempo</td></tr>
+          <tr><td class="term">tasks[].task_key</td><td>O nome da task, único no Job</td></tr>
+          <tr><td class="term">notebook_task.notebook_path</td><td>O notebook, relativo ao <code>databricks.yml</code></td></tr>
+          <tr><td class="term">notebook_task.base_parameters</td><td>Parâmetros só desta task, lidos com <code>dbutils.widgets.get</code></td></tr>
+          <tr><td class="term">depends_on</td><td>As tasks que precisam terminar com sucesso antes desta começar</td></tr>
+          <tr><td class="term">targets.dev.mode: development</td><td>Prefixo <code>[dev seu_nome]</code> e deploy isolado na sua pasta</td></tr>
+          <tr><td class="term">default: true</td><td>O target usado quando nenhum é escolhido</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Referência oficial: <a href="https://docs.databricks.com/aws/en/repos/" target="_blank" rel="noopener">Git folders</a>, <a href="https://docs.databricks.com/aws/en/dev-tools/bundles/" target="_blank" rel="noopener">bundles</a>, <a href="https://docs.databricks.com/aws/en/jobs/" target="_blank" rel="noopener">Lakeflow Jobs</a> e <a href="https://docs.databricks.com/aws/en/jobs/job-parameters" target="_blank" rel="noopener">parâmetros de Job</a>.</p>
+  </section>
+
+  <footer>
+    Lakehouse Sísmico &middot; Trilha Engenheiro de Dados Pleno &middot; Empregadados &middot; 4 encontros de 1h20.<br>
+    Dados: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">U.S. Geological Survey</a>, domínio público.<br>
+    Seu progresso fica salvo neste navegador.
+  </footer>
+
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"))
+    .filter(function(s){ return !s.closest("[hidden]"); });
+  var fill = document.getElementById("fill");
+  var pct = document.getElementById("pct");
+  var KEY = "sismos-progresso-aula4";
+
+  function load(){
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+    catch(e){ return {}; }
+  }
+  function save(state){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function paint(){
+    var done = 0;
+    steps.forEach(function(s){
+      var box = s.querySelector("input[type=checkbox]");
+      if (box.checked){ done++; s.classList.add("done"); }
+      else { s.classList.remove("done"); }
+    });
+    pct.textContent = done + "/" + steps.length;
+    fill.style.width = (steps.length ? (done / steps.length * 100) : 0) + "%";
+  }
+
+  var state = load();
+  steps.forEach(function(s){
+    var id = s.getAttribute("data-id");
+    var box = s.querySelector("input[type=checkbox]");
+    box.checked = !!state[id];
+    box.addEventListener("change", function(){
+      state[id] = box.checked;
+      save(state);
+      paint();
+    });
+  });
+  paint();
+
+  document.getElementById("reset").addEventListener("click", function(){
+    state = {};
+    save(state);
+    steps.forEach(function(s){ s.querySelector("input[type=checkbox]").checked = false; });
+    paint();
+  });
+
+  // copiar: tira linhas que são só comentário, como na aula 1
+  document.querySelectorAll(".copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pre = btn.parentNode.querySelector("pre");
+      var txt = pre.innerText.split("\n").filter(function(l){ return l.trim().indexOf("#") !== 0; }).join("\n").trim();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function(){
+          btn.textContent = "copiado";
+          setTimeout(function(){ btn.textContent = "copiar"; }, 1600);
+        });
+      }
+    });
+  });
+
+  // tema (mesma chave da aula 1: a escolha vale para o site todo)
+  var TKEY = "sismos-tema";
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem(TKEY);
+    if (saved) root.setAttribute("data-theme", saved);
+  } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    if (!cur) cur = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(TKEY, next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projeto Final</title>
-<meta name="description" content="Projeto final do Lakehouse Sísmico: calendário e prazo de entrega (15/12).">
+<meta name="description" content="Projeto final do Lakehouse Sísmico: calendário e prazo de entrega (11/12).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -99,33 +99,110 @@ li{margin-bottom:6px}
 
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-family:Archivo,sans-serif;font-size:13px;color:var(--ink-3)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 16px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);background:var(--sunken)}
+code:not(pre code){background:var(--sunken);border-radius:4px;padding:1px 5px}
+ul{padding-left:20px;margin:0 0 15px}
+.note{border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:12px 15px;margin:0 0 14px;font-size:15px}
+.note b{font-family:Archivo,sans-serif}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="index.html">&larr; Todas as aulas</a>
   <p class="eyebrow">Lakehouse Sísmico &middot; Projeto final</p>
-  <h1>Projeto final: entrega em 15/12</h1>
-  <p class="lede">Quatro aulas às quartas, 19h, e o prazo do projeto final logo depois.</p>
+  <h1>Projeto final: o seu lakehouse, com a sua API</h1>
+  <p class="lede">Nas quatro aulas, os terremotos foram da API até a Gold, com Job e git. No projeto final, você faz o mesmo caminho sozinho, com uma API que você escolhe e uma pergunta que você faz.</p>
 
   <div class="deadline">
-    <div class="big">15/12<small>terça &middot; até 23h59</small></div>
+    <div class="big">11/12<small>sexta</small></div>
     <div>
-      <p><b>Prazo final de entrega.</b> Seis dias depois da aula de dúvidas.</p>
+      <p><b>Prazo final de entrega.</b> Dois dias depois da aula de dúvidas.</p>
       <span id="countdown"></span>
     </div>
   </div>
 
+  <section id="missao">
+    <h2>01 &middot; A missão</h2>
+    <p class="h2big">Da API à Gold, com os padrões do curso</p>
+    <p>Escolha uma API pública e uma pergunta de negócio que ela consiga responder. Leve o dado da API até a Gold, no Databricks Free Edition, com as camadas, as conferências e a idempotência que o curso construiu, um Job descrito num <code>databricks.yml</code> e tudo versionado num repositório seu no GitHub.</p>
+    <p>A régua não é o tamanho do dado nem a sofisticação da pergunta. É cada camada cumprir o que promete, e você saber explicar cada decisão.</p>
+  </section>
+
+  <section id="api">
+    <h2>02 &middot; A escolha</h2>
+    <p class="h2big">Como escolher a API</p>
+    <ul>
+      <li><b>Com ou sem chave: a escolha é sua.</b> API com chave é um desafio a mais, de propósito. A chave nunca pode aparecer num notebook nem no repositório. Descobrir como guardá-la é parte do trabalho, e o ponto de partida é pesquisar os <i>secrets</i> do Databricks e o <code>dbutils.secrets.get</code>.</li>
+      <li><b>Resposta em JSON</b>, com um volume que caiba na cota diária do Free Edition. Milhares de registros bastam. Milhões, não.</li>
+      <li><b>Um jeito natural de fatiar.</b> É ele que vira o parâmetro da Bronze: cidade, série, ano, categoria. Uma API sem fatia nenhuma deixa o requisito 3 sem sentido.</li>
+      <li><b>Um id estável</b> para a chave do <code>MERGE</code>. Se a API tiver um campo de última atualização, ele é a versão. Se não tiver, escolha um critério e escreva no README qual foi e por quê.</li>
+    </ul>
+    <p>Alguns exemplos para começar, todos sem chave. Não precisa ficar neles:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>API</th><th>O que tem</th><th>Parâmetro natural</th></tr></thead>
+        <tbody>
+          <tr><td><b>Open-Meteo</b></td><td>Clima histórico, por dia ou por hora</td><td>cidade</td></tr>
+          <tr><td><b>SGS do Banco Central</b></td><td>Séries econômicas: dólar, Selic, IPCA</td><td>código da série</td></tr>
+          <tr><td><b>Dados Abertos da Câmara</b></td><td>Despesas e proposições dos deputados</td><td>ano</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>USGS e EMSC não valem.</b> O projeto é justamente o caminho sem gabarito. Leia a documentação da API antes de escrever código: o limite por pedido, a paginação, o formato das datas. Foi o que a aula 2 fez com o <code>/count</code>.</div>
+  </section>
+
+  <section id="requisitos">
+    <h2>03 &middot; O que precisa ter</h2>
+    <p class="h2big">Requisitos</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>Requisito</th><th>Visto na</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Catálogo próprio</b> no Unity Catalog, com os schemas <code>bronze</code>, <code>silver</code> e <code>gold</code> e um volume <code>landing</code>.</td><td><a href="aula-1.html">aula 1</a></td></tr>
+          <tr><td>2</td><td><b>Extração para a landing</b>: arquivos no volume, organizados em pastas, e conferidos contra a API (um total que ela informa, ou a contagem do que veio).</td><td><a href="aula-2.html">aula 2</a></td></tr>
+          <tr><td>3</td><td><b>Bronze parametrizada</b>: um notebook só, com a fatia da API como widget. A landing e a tabela saem do parâmetro, e ninguém as escolhe à mão.</td><td><a href="aula-3.html#bronze-unica">aula 3</a></td></tr>
+          <tr><td>4</td><td><b>Silver com contrato</b>: schema explícito no <code>CREATE TABLE</code>, <code>COMMENT</code> nas colunas, grão definido, tipos convertidos, a decisão de escopo escrita com a contagem de linhas, e <code>MERGE</code> por chave com condição de versão. O segundo <code>MERGE</code> mexe em <b>0 linhas</b>.</td><td><a href="aula-3.html#silver">aula 3</a></td></tr>
+          <tr><td>5</td><td><b>Data quality na Silver</b>: pelo menos <b>três regras</b> escritas a partir do dado, e não do palpite. Por exemplo: chave sem nulo e sem repetição, valor dentro de um intervalo plausível, data que não está no futuro. Cada regra mostra <b>quantas linhas a violam</b>, e o notebook decide, por escrito, o que acontece com elas: ficam com uma marca, saem da Silver, ou fazem o Job falhar. Olhe o dado antes de escrever a regra: a profundidade negativa da aula 3 era dado bom.</td><td><a href="aula-3.html#silver">aula 3</a></td></tr>
+          <tr><td>6</td><td><b>Gold</b>: pelo menos <b>duas tabelas</b>, cada uma respondendo a uma pergunta, com <code>CREATE OR REPLACE</code>, <code>COMMENT</code> e uma conferência da soma contra a Silver.</td><td><a href="aula-3.html#gold">aula 3</a> e <a href="aula-4.html#desafio3">4</a></td></tr>
+          <tr><td>7</td><td><b>Repositório no GitHub</b>, criado pelo Git folder, com os notebooks e o <code>databricks.yml</code>, e com commits ao longo do trabalho, e não um só no fim.</td><td><a href="aula-4.html#git">aula 4</a></td></tr>
+          <tr><td>8</td><td><b>Job no bundle</b>: parâmetros do Job e da task, <code>depends_on</code> entre as camadas, deploy e uma execução completa com sucesso.</td><td><a href="aula-4.html#bundle">aula 4</a></td></tr>
+          <tr><td>9</td><td><b>README</b> no repositório: a API, a pergunta, o desenho das camadas e as decisões (grão, chave, versão, escopo).</td><td>todas</td></tr>
+          <tr><td>10</td><td><b>Se a API usa chave</b>: ela não aparece em nenhum arquivo do repositório, nem no histórico do git. Uma chave que entrou num commit continua lá mesmo depois de apagada do arquivo: nesse caso, revogue-a e gere outra.</td><td>desafio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="entrega">
+    <h2>04 &middot; Como entregar</h2>
+    <p class="h2big">Entrega até 11/12</p>
+    <p>No <a href="https://github.com/ckoliveiraa/lakehouse-sismico/issues/new?template=projeto-final.yml" target="_blank" rel="noopener">formulário de entrega</a>, como nos desafios:</p>
+    <ul>
+      <li>o link do seu repositório;</li>
+      <li>a API escolhida e a pergunta de negócio;</li>
+      <li>as conferências de cada camada: a landing contra a API, a Silver contra a Bronze e a Gold contra a Silver;</li>
+      <li>a idempotência: o segundo <code>MERGE</code> com 0 linhas mexidas;</li>
+      <li>as regras de data quality, com quantas linhas violam cada uma e o que o notebook faz com elas;</li>
+      <li>o print do run do Job com todas as tasks verdes;</li>
+      <li>onde travou, se travou.</li>
+    </ul>
+    <div class="note"><b>O repositório tem que ser público.</b> Ele vai para a correção aberta à turma e fica como portfólio. Por isso mesmo, nenhuma chave de API pode estar nele (requisito 10). Traga as dúvidas na <b>aula de 09/12</b>: erro na tela é a parte mais útil.</div>
+  </section>
+
   <section id="calendario">
-    <h2>01 &middot; Calendário</h2>
+    <h2>05 &middot; Calendário</h2>
     <p class="h2big">Datas do curso</p>
     <ol class="timeline">
       <li class="done"><span class="d">11/11 &middot; qua</span><span class="t">Aula 1: o Databricks por dentro</span></li>
       <li class="done"><span class="d">18/11 &middot; qua</span><span class="t">Aula 2: da API para a Bronze</span></li>
-      <li><span class="d">25/11 &middot; qua</span><span class="t">Aula 3: Silver e Gold</span></li>
-      <li><span class="d">02/12 &middot; qua</span><span class="t">Aula 4: governança e Job</span></li>
+      <li class="done"><span class="d">25/11 &middot; qua</span><span class="t">Aula 3: Silver e Gold</span></li>
+      <li><span class="d">02/12 &middot; qua</span><span class="t">Aula 4: git, bundle e Job</span></li>
       <li><span class="d">09/12 &middot; qua</span><span class="t">Aula de dúvidas</span></li>
-      <li class="final"><span class="d">15/12 &middot; ter</span><span class="t">Entrega do projeto final</span></li>
+      <li class="final"><span class="d">11/12 &middot; sex</span><span class="t">Entrega do projeto final</span></li>
     </ol>
   </section>
 
@@ -134,7 +211,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-fa
 <script>
 (function(){
   var el=document.getElementById('countdown');
-  var end=new Date('2026-12-15T23:59:00-03:00');
+  var end=new Date('2026-12-11T23:59:59-03:00');
   var days=Math.ceil((end-new Date())/86400000);
   el.textContent=days>1?'Faltam '+days+' dias':days===1?'Último dia':'Prazo encerrado';
 })();

@@ -4,11 +4,16 @@ __pycache__/
 .venv/
 
 # sistema
+.vscode/
 .DS_Store
 Thumbs.db
 
 # material interno do instrutor
 specs/
+gabaritos/
+
+# estado local do databricks bundle deploy
+.databricks/
 
 # a landing descompactada: o repositório distribui só o landing_2025.zip
 landing/
